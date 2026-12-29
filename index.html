@@ -959,6 +959,26 @@
         awardsSubtitle: '累计获得荣誉奖励 20 项（已特别标注国家级、省部级及全学院唯一奖项）',
         awardFilters: [
           { key: 'all', label: '全部 (20)' },
+          { key: 'national', label: '国家级 (1)' },
+          { key: 'provincial', label: '省部级 (2)' },
+          { key: 'university', label: '校级 (16)' },
+          { key: 'department', label: '院级 (1)' },
+        ],
+        metrics: [
+          { value: '1/135', label: '专业排名' },
+          { value: '5', label: '发表论文 (一作 3)' },
+          { value: '20', label: '荣誉奖励' },
+          { value: '3', label: '受理发明专利' },
+        ],
+        projectsHeading: '科研项目与学科竞赛',
+        projectsSubtitle: '主持省部级本科生科研项目 1 项，获国家级/省部级/校级竞赛奖励 8 项',
+        cvHeading: '个人简历',
+        cvSubtitle: '教育背景、学术成果与荣誉概览',
+        printBtn: '打印 / 导出 PDF',
+        copyBibtex: '复制 BibTeX',
+        copiedBibtex: '已复制 BibTeX 到剪贴板',
+        cvHtml: `
+          <div class="prism-card rounded-2xl p-6">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)] mb-4">学术概况</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div class="prism-inset rounded-xl p-3">
@@ -979,6 +999,12 @@
               </div>
             </div>
           </div>
+          <div class="prism-card rounded-2xl p-6 space-y-3">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">教育背景</h3>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
+              <span class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院（硕士）</span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">2025.09 – 至今</span>
+            </div>
             <p class="text-[13px] text-[var(--text-secondary)]">导师：王景璟 教授 · 专业排名：1/135 · 研究方向：信号处理、通感一体化 (ISAC)、微波线性模拟计算机 (MiLAC)</p>
             <div class="border-t border-[var(--border-hairline)] pt-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
               <span class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院（本科）</span>
@@ -989,7 +1015,7 @@
           <div class="prism-card rounded-2xl p-6 space-y-2.5">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">科研成果概览</h3>
             <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
-              <li>发表学术论文 <strong>5 篇</strong>（IEEE JSTSP 中科院一区 TOP、电子学报 CCF-T1、通信学报 CCF-T1 期刊优文推荐等），受理发明专利 <strong>2 项</strong>。</li>
+              <li>发表学术论文 <strong>5 篇</strong>（IEEE JSTSP 中科院一区 TOP、电子学报 CCF-T1、通信学报 CCF-T1 期刊优文推荐等），受理发明专利 <strong>3 项</strong>。</li>
               <li>主持 2024 年度北京市自然科学基金本科生“启研”计划项目（已结项）。</li>
               <li>代表性荣誉：国家奖学金、首都前沿学术成果、北京市优秀毕业生、燕宝奖学金（全学院唯一）、海信奖学金（全学院唯一）。</li>
             </ul>
@@ -1050,6 +1076,26 @@
         awardsSubtitle: '20 honors in total, with top 5 signature awards distinctly highlighted',
         awardFilters: [
           { key: 'all', label: 'All (20)' },
+          { key: 'national', label: 'National (1)' },
+          { key: 'provincial', label: 'Provincial (2)' },
+          { key: 'university', label: 'University (16)' },
+          { key: 'department', label: 'Department (1)' },
+        ],
+        metrics: [
+          { value: '1/135', label: 'Program Rank' },
+          { value: '5', label: 'Papers (3 First-Author)' },
+          { value: '20', label: 'Honors & Awards' },
+          { value: '3', label: 'Pending Patents' },
+        ],
+        projectsHeading: 'Projects & Competitions',
+        projectsSubtitle: '1 provincial undergraduate research grant (PI) and 8 competition awards',
+        cvHeading: 'Curriculum Vitae',
+        cvSubtitle: 'Education, publications, honors, and contact summary',
+        printBtn: 'Print / Save PDF',
+        copyBibtex: 'Copy BibTeX',
+        copiedBibtex: 'BibTeX copied to clipboard',
+        cvHtml: `
+          <div class="prism-card rounded-2xl p-6">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)] mb-4">Academic Highlights</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div class="prism-inset rounded-xl p-3">
@@ -1070,6 +1116,12 @@
               </div>
             </div>
           </div>
+          <div class="prism-card rounded-2xl p-6 space-y-3">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Education</h3>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
+              <span class="font-medium text-[var(--text-primary)]">Beihang University · School of Cyber Science and Technology (M.S.)</span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">2025.09 – Present</span>
+            </div>
             <p class="text-[13px] text-[var(--text-secondary)]">Advisor: Prof. Jingjing Wang · Rank: 1/135 · Focus: Signal Processing, ISAC, MiLACs</p>
             <div class="border-t border-[var(--border-hairline)] pt-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
               <span class="font-medium text-[var(--text-primary)]">Beihang University · School of Cyber Science and Technology (B.S.)</span>
@@ -1080,7 +1132,7 @@
           <div class="prism-card rounded-2xl p-6 space-y-2.5">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Research Summary</h3>
             <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
-              <li>Published <strong>5 papers</strong> (incl. IEEE JSTSP, Acta Electronica Sinica, Journal on Communications) and filed <strong>2 invention patents</strong>.</li>
+              <li>Published <strong>5 papers</strong> (incl. IEEE JSTSP, Acta Electronica Sinica, Journal on Communications) and filed <strong>3 invention patents</strong>.</li>
               <li>Principal Investigator of the 2024 Beijing Natural Science Foundation Undergraduate “Qiyan” Project (Completed).</li>
               <li>Selected Honors: National Scholarship, Capital Frontier Academic Achievement, Beijing Outstanding Graduate, Yanbao &amp; Hisense Fellowships (Sole in School).</li>
             </ul>
