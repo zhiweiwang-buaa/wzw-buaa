@@ -37,29 +37,31 @@
     =========================== */
     :root,
     html[data-theme="light"] {
+      --seam-x: 560px;
+
       --bg-page: #ffffff;
       --bg-nav: rgba(255, 255, 255, 0.92);
-      --bg-card: #f8fafc;
-      --bg-subtle: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f6f9;
       --bg-footer: #f8fafc;
       --bg-pill-active: #f4efe6;
       --text-primary: #0f172a;
-      --text-secondary: #334155;
+      --text-secondary: #475569;
       --text-muted: #64748b;
       --border-hairline: #e2e8f0;
-      --card-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.05);
-      --card-shadow-hover: 0 10px 26px -10px rgba(15, 23, 42, 0.10);
+      --card-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 10px 26px -10px rgba(15, 23, 42, 0.08);
       --accent: #9e7332;
       --accent-soft: rgba(158, 115, 50, 0.11);
-      --accent-hover-border: rgba(158, 115, 50, 0.45);
-      --badge-bg: #e9eef5;
+      --accent-hover-border: rgba(158, 115, 50, 0.42);
+      --badge-bg: #f1f5f9;
       --badge-text: #334155;
 
       /* Highlight tokens (Light) */
-      --hl-gold-bg: rgba(158, 115, 50, 0.09);
+      --hl-gold-bg: rgba(158, 115, 50, 0.08);
       --hl-gold-border: #9e7332;
       --hl-gold-badge-bg: rgba(158, 115, 50, 0.16);
-      --hl-gold-badge-text: #7d571e;
+      --hl-gold-badge-text: #855e24;
 
       --hl-ice-bg: rgba(51, 92, 129, 0.07);
       --hl-ice-border: #335c81;
@@ -68,7 +70,7 @@
 
       --hl-champ-bg: rgba(158, 115, 50, 0.05);
       --hl-champ-border: #b88e4c;
-      --hl-champ-badge-border: rgba(158, 115, 50, 0.50);
+      --hl-champ-badge-border: rgba(158, 115, 50, 0.48);
 
       --font-serif: 'Noto Serif SC', 'Lora', Georgia, serif;
       --font-sans: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -90,21 +92,21 @@
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --border-hairline: #1e293b;
-      --card-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.45);
-      --card-shadow-hover: 0 12px 30px -10px rgba(0, 0, 0, 0.60);
+      --card-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.42);
+      --card-shadow-hover: 0 12px 30px -10px rgba(0, 0, 0, 0.58);
       --accent: #d4a85d;
       --accent-soft: rgba(212, 168, 93, 0.16);
-      --accent-hover-border: rgba(212, 168, 93, 0.48);
+      --accent-hover-border: rgba(212, 168, 93, 0.45);
       --badge-bg: #1e293b;
       --badge-text: #cbd5e1;
 
       /* Highlight tokens (Dark) */
-      --hl-gold-bg: rgba(212, 168, 93, 0.11);
+      --hl-gold-bg: rgba(212, 168, 93, 0.10);
       --hl-gold-border: #d4a85d;
       --hl-gold-badge-bg: rgba(212, 168, 93, 0.22);
       --hl-gold-badge-text: #f0cf8f;
 
-      --hl-ice-bg: rgba(122, 162, 196, 0.10);
+      --hl-ice-bg: rgba(122, 162, 196, 0.09);
       --hl-ice-border: #7aa2c4;
       --hl-ice-badge-bg: rgba(122, 162, 196, 0.18);
       --hl-ice-badge-text: #bdd6eb;
@@ -118,10 +120,6 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
@@ -133,19 +131,52 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* ===========================
-       Single Fixed Diagonal Split-Tone Backdrop
-       Zero Seam Misalignment Across Every Viewport Width
+       Shared Centered Shell & 2-Column Grid
+    =========================== */
+    .page-shell {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    .prism-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .prism-grid {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        column-gap: 96px;
+        align-items: start;
+      }
+    }
+
+    /* ===========================
+       Overlap-Proof Diagonal Split-Tone Backdrop
+       Anchored directly to .main-col left edge (--seam-x)
+       With 96px column gap:
+         - Sidebar ends at:  --seam-x - 96px
+         - Top seam at:      --seam-x - 18px  (78px pure white buffer)
+         - Bottom seam at:   --seam-x - 72px  (24px pure white buffer)
     =========================== */
     #split-backdrop {
       display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
     }
 
     html[data-theme="split"] body {
@@ -159,40 +190,40 @@
 
       html[data-theme="split"] #split-backdrop {
         display: block;
-        background-color: #ffffff;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
       }
 
-      html[data-theme="split"] #split-backdrop::after {
-        content: "";
+      .split-navy-layer {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(ellipse 55% 45% at 92% 6%, #13213e 0%, transparent 65%),
+          radial-gradient(ellipse 52% 45% at 92% 6%, #13213e 0%, transparent 65%),
           #0b1120;
         clip-path: polygon(
-          calc(50% - 170px) 0%,
+          calc(var(--seam-x) - 18px) 0%,
           100% 0%,
           100% 100%,
-          calc(50% - 250px) 100%
+          calc(var(--seam-x) - 72px) 100%
         );
       }
 
-      html[data-theme="split"] #split-backdrop::before {
-        content: "";
+      .split-edge-sheen {
         position: absolute;
         inset: 0;
-        z-index: 1;
         background: linear-gradient(
           180deg,
-          rgba(212, 168, 93, 0.30) 0%,
-          rgba(148, 163, 184, 0.14) 50%,
-          rgba(212, 168, 93, 0.18) 100%
+          rgba(212, 168, 93, 0.34) 0%,
+          rgba(148, 163, 184, 0.16) 50%,
+          rgba(212, 168, 93, 0.20) 100%
         );
         clip-path: polygon(
-          calc(50% - 171px) 0%,
-          calc(50% - 169px) 0%,
-          calc(50% - 249px) 100%,
-          calc(50% - 251px) 100%
+          calc(var(--seam-x) - 19px) 0%,
+          calc(var(--seam-x) - 17px) 0%,
+          calc(var(--seam-x) - 71px) 100%,
+          calc(var(--seam-x) - 73px) 100%
         );
       }
     }
@@ -201,11 +232,11 @@
     main,
     footer {
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
     /* ===========================
-       Scoped Dark Tokens for Split Mode
+       Scoped Dark Tokens for Right Column & Footer-Right (Split Mode)
     =========================== */
     html[data-theme="split"] #mainContentArea,
     html[data-theme="split"] #footerRight {
@@ -216,20 +247,20 @@
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --border-hairline: #1e293b;
-      --card-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.45);
-      --card-shadow-hover: 0 12px 30px -10px rgba(0, 0, 0, 0.60);
+      --card-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.42);
+      --card-shadow-hover: 0 12px 30px -10px rgba(0, 0, 0, 0.58);
       --accent: #d4a85d;
       --accent-soft: rgba(212, 168, 93, 0.16);
-      --accent-hover-border: rgba(212, 168, 93, 0.48);
+      --accent-hover-border: rgba(212, 168, 93, 0.45);
       --badge-bg: #1e293b;
       --badge-text: #cbd5e1;
 
-      --hl-gold-bg: rgba(212, 168, 93, 0.11);
+      --hl-gold-bg: rgba(212, 168, 93, 0.10);
       --hl-gold-border: #d4a85d;
       --hl-gold-badge-bg: rgba(212, 168, 93, 0.22);
       --hl-gold-badge-text: #f0cf8f;
 
-      --hl-ice-bg: rgba(122, 162, 196, 0.10);
+      --hl-ice-bg: rgba(122, 162, 196, 0.09);
       --hl-ice-border: #7aa2c4;
       --hl-ice-badge-bg: rgba(122, 162, 196, 0.18);
       --hl-ice-badge-text: #bdd6eb;
@@ -254,12 +285,13 @@
         --accent-soft: rgba(212, 168, 93, 0.18);
       }
 
+      /* Strictly keep left sidebar & left footer crisp dark-on-white */
       html[data-theme="split"] #sidebarAside,
       html[data-theme="split"] #footerLeft {
         --bg-card: #ffffff;
         --bg-subtle: #f4f6f9;
         --text-primary: #0f172a;
-        --text-secondary: #334155;
+        --text-secondary: #475569;
         --text-muted: #64748b;
         --border-hairline: #e2e8f0;
         --accent: #9e7332;
@@ -268,51 +300,42 @@
       }
     }
 
-    /* Mobile/Tablet Split Fallback: Clean White Top Card -> Navy Content Below */
+    /* Mobile Split Mode (clean vertical light-top / navy-bottom flow) */
     @media (max-width: 1023px) {
-      html[data-theme="split"] .prism-nav {
-        background-color: rgba(11, 17, 32, 0.94);
-        border-bottom: 1px solid #1e293b;
-        --bg-card: #111a2e;
-        --bg-subtle: #16223a;
-        --bg-pill-active: rgba(212, 168, 93, 0.16);
-        --text-primary: #f1f5f9;
-        --text-muted: #94a3b8;
-        --border-hairline: #1e293b;
-        --accent: #d4a85d;
+      html[data-theme="split"] #topHeader {
+        background-color: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid #e2e8f0;
       }
 
       html[data-theme="split"] #sidebarAside {
         background-color: #ffffff;
         color: #0f172a;
-        border-radius: 18px;
-        padding: 1.75rem 1.5rem;
-        margin-top: 1.25rem;
-        box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
-        --bg-card: #ffffff;
-        --bg-subtle: #f4f6f9;
-        --text-primary: #0f172a;
-        --text-secondary: #334155;
-        --text-muted: #64748b;
-        --border-hairline: #e2e8f0;
-        --accent: #9e7332;
-        --accent-soft: rgba(158, 115, 50, 0.11);
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        padding: 2rem 1.5rem 2.75rem 1.5rem;
+        width: calc(100% + 3rem);
+        max-width: none;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
       }
 
       html[data-theme="split"] #siteFooter {
-        background-color: #080d1a;
-        border-top: 1px solid #1e293b;
         --bg-card: #111a2e;
         --text-primary: #f1f5f9;
         --text-muted: #94a3b8;
         --border-hairline: #1e293b;
         --accent: #d4a85d;
         --accent-soft: rgba(212, 168, 93, 0.16);
+        background-color: #080d1a;
+        border-top: 1px solid #1e293b;
+        color: #f1f5f9;
       }
     }
 
     /* ===========================
-       Navbar (Transparent in Split Mode -> 0px Seam Error)
+       Navbar (Transparent on Desktop Split Mode — ZERO horizontal break)
     =========================== */
     .prism-nav {
       background-color: var(--bg-nav);
@@ -328,38 +351,10 @@
 
     @media (min-width: 1024px) {
       html[data-theme="split"] .prism-nav {
-        background: transparent;
+        background-color: transparent;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         border-bottom: none;
-      }
-
-      html[data-theme="split"] .prism-nav.scrolled {
-        border-bottom: none;
-      }
-    }
-
-    /* ===========================
-       Two-Column Safe Layout
-    =========================== */
-    .page-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    @media (min-width: 640px) {
-      .page-container {
-        padding: 0 32px;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .layout-grid {
-        display: grid;
-        grid-template-columns: 280px minmax(0, 1fr);
-        gap: 96px;
-        align-items: start;
       }
     }
 
@@ -380,7 +375,7 @@
     }
 
     /* ===========================
-       Components & Highlights
+       Interactive Controls & Cards
     =========================== */
     .nav-tab {
       color: var(--text-muted);
@@ -424,13 +419,7 @@
       box-shadow: var(--card-shadow-hover);
     }
 
-    .prism-inset {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-
-    /* Featured Grant Card */
+    /* Featured Grant Card: 2024 Beijing NSF Qiyan Project */
     .featured-grant-card {
       background: linear-gradient(135deg, var(--hl-gold-bg) 0%, var(--bg-card) 75%);
       border: 1px solid rgba(212, 168, 93, 0.48);
@@ -440,15 +429,16 @@
     }
 
     .featured-grant-card:hover {
-      border-color: rgba(212, 168, 93, 0.75);
+      border-color: rgba(212, 168, 93, 0.72);
       box-shadow: 0 12px 32px -10px rgba(212, 168, 93, 0.30);
     }
 
-    /* Award Highlight Rows */
+    /* Top 5 Signature Award Highlight Rows */
     .award-row {
       padding: 0.9rem 0.75rem;
       border-left: 3px solid transparent;
       border-radius: 0.5rem;
+      transition: background-color 0.18s ease;
     }
 
     .award-hl-gold {
@@ -483,6 +473,12 @@
       background-color: var(--hl-champ-bg);
       border: 1px solid var(--hl-champ-badge-border);
       color: var(--accent);
+    }
+
+    .prism-inset {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .prism-link {
@@ -522,16 +518,19 @@
       border-left: 2px solid var(--accent);
       text-align: left;
       font-family: 'Noto Serif SC', 'Lora', Georgia, serif;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       line-height: 1.75;
       color: var(--text-muted);
+      opacity: 0.92;
       width: 100%;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     html[lang="en"] .motto-box {
       font-family: 'Lora', 'Noto Serif SC', Georgia, serif;
       font-style: italic;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       line-height: 1.65;
     }
 
@@ -540,25 +539,14 @@
       margin-top: 0.25rem;
     }
 
-    .avatar-frame {
-      width: 168px;
-      height: 168px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #1b2a44 0%, #0f172a 60%, #2a2117 100%);
-      border: 1px solid var(--border-hairline);
-      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.28);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .lang-menu {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.22);
+    /* Safe Sidebar Word Wrapping */
+    .sidebar-wrap {
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .view-panel {
-      animation: fadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes fadeUp {
@@ -574,6 +562,23 @@
       scrollbar-width: none;
     }
 
+    .avatar-frame {
+      width: 176px;
+      height: 176px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1b2a44 0%, #0f172a 60%, #2a2117 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lang-menu {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.16);
+    }
+
     #toast {
       background-color: #0f172a;
       color: #f8fafc;
@@ -582,19 +587,20 @@
     }
 
     @media print {
-      header, footer, #split-backdrop, .no-print {
+      header, footer, #split-backdrop, .no-print, #langDropdownWrapper, #themeSegmentGroup {
         display: none !important;
       }
       body, #mainContentArea {
         background: #ffffff !important;
         color: #0f172a !important;
       }
-      .layout-grid {
+      .prism-grid {
         display: block !important;
       }
       aside {
         position: static !important;
         width: 100% !important;
+        max-width: none !important;
         margin-bottom: 1.5rem !important;
       }
       .prism-card, .featured-grant-card {
@@ -606,12 +612,17 @@
   </style>
 </head>
 <body>
-  <!-- Single Viewport-Fixed Split-Tone Backdrop -->
-  <div id="split-backdrop" aria-hidden="true"></div>
+  <!-- Mathematically Overlap-Proof Diagonal Split-Tone Backdrop -->
+  <div id="split-backdrop" aria-hidden="true">
+    <div class="split-navy-layer"></div>
+    <div class="split-edge-sheen"></div>
+  </div>
 
-  <!-- Top Sticky Navbar (Empty Left, Controls Right) -->
+  <!-- ===========================
+       Top Sticky Navbar (Left side completely EMPTY — no name)
+  =========================== -->
   <header id="topHeader" class="prism-nav sticky top-0 z-40">
-    <div class="page-container h-16 flex items-center justify-end">
+    <div class="page-shell h-16 flex items-center justify-end">
       <div id="navRightGroup" class="flex items-center gap-3 sm:gap-5">
         <nav class="hidden md:flex items-center gap-1 text-[14px]" id="desktopNav">
           <button type="button" data-view="about" class="nav-tab active px-3.5 py-1.5 rounded-lg cursor-pointer"></button>
@@ -622,7 +633,7 @@
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Language Dropdown (#zh / #en) -->
+          <!-- Language Dropdown -->
           <div class="relative" id="langDropdownWrapper">
             <button
               type="button"
@@ -666,7 +677,7 @@
             </div>
           </div>
 
-          <!-- 3-Way Theme Toggle -->
+          <!-- 3-Way Theme Switcher -->
           <div
             id="themeSegmentGroup"
             class="inline-flex items-center p-0.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[11.5px]"
@@ -693,14 +704,16 @@
     </div>
   </header>
 
-  <!-- Main Two-Column Content -->
-  <main class="flex-1 w-full page-container pt-4 lg:pt-12 pb-16 sm:pb-20">
-    <div class="layout-grid flex flex-col gap-10">
+  <!-- ===========================
+       Main Two-Column Layout
+  =========================== -->
+  <main class="flex-1 w-full page-shell pt-0 lg:pt-12 pb-16 sm:pb-20">
+    <div class="prism-grid">
 
-      <!-- LEFT STICKY SIDEBAR -->
-      <aside id="sidebarAside" class="w-full lg:w-[280px] shrink-0 lg:sticky lg:top-24 flex flex-col items-center text-center">
-        <!-- Avatar (./avatar.jpg with smooth ZW fallback) -->
-        <div class="avatar-frame flex items-center justify-center mb-5">
+      <!-- LEFT STICKY SIDEBAR (max-width 280px, strictly inside white area) -->
+      <aside id="sidebarAside" class="w-full max-w-[280px] min-w-0 mx-auto lg:mx-0 lg:sticky lg:top-24 flex flex-col items-center text-center">
+        <!-- Avatar with Automatic Local Image + Fallback ZW Monogram -->
+        <div class="avatar-frame flex items-center justify-center mb-5 shrink-0">
           <img
             src="./avatar.jpg"
             alt="王智伟"
@@ -708,36 +721,37 @@
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div class="hidden absolute inset-0 items-center justify-center">
-            <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 168 168" fill="none">
-              <path d="M-10 105 Q 24 72, 58 105 T 126 105 T 190 105" stroke="#d4a85d" stroke-width="1.2"/>
-              <path d="M-10 120 Q 28 88, 66 120 T 142 120 T 200 120" stroke="#94a3b8" stroke-width="0.9"/>
-              <circle cx="84" cy="74" r="52" stroke="#d4a85d" stroke-width="0.6" opacity="0.5"/>
+            <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-10 112 Q 25 78, 60 112 T 130 112 T 200 112" stroke="#d4a85d" stroke-width="1.2"/>
+              <path d="M-10 128 Q 30 94, 70 128 T 150 128 T 210 128" stroke="#94a3b8" stroke-width="0.9"/>
+              <path d="M-10 96 Q 20 62, 50 96 T 110 96 T 170 96 T 210 96" stroke="#d4a85d" stroke-width="0.7" stroke-dasharray="3 4"/>
+              <circle cx="90" cy="78" r="56" stroke="#d4a85d" stroke-width="0.6" opacity="0.5"/>
             </svg>
             <span class="relative z-10 font-serif text-5xl font-semibold tracking-wider text-[#f8fafc] select-none">ZW</span>
-            <span class="absolute bottom-3 right-3.5 text-[10px] font-mono tracking-widest uppercase text-[#d4a85d]/80">ISAC · BUAA</span>
+            <span class="absolute bottom-3.5 right-4 text-[10px] font-mono tracking-widest uppercase text-[#d4a85d]/80">ISAC · BUAA</span>
           </div>
         </div>
 
-        <h1 id="sidebarName" class="font-serif text-[28px] font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+        <h1 id="sidebarName" class="font-serif text-[28px] font-bold tracking-tight text-[var(--text-primary)] leading-tight sidebar-wrap">
           王智伟
         </h1>
-        <p id="sidebarSubtitle" class="text-[13.5px] font-medium text-[var(--accent)] mt-1.5 leading-snug">
+        <p id="sidebarSubtitle" class="text-[13.5px] font-medium text-[var(--accent)] mt-1.5 leading-snug sidebar-wrap">
           硕士研究生 · 信号处理与ISAC
         </p>
-        <p id="sidebarAffiliation" class="text-[13.5px] text-[var(--text-muted)] mt-1">
+        <p id="sidebarAffiliation" class="text-[13.5px] text-[var(--text-muted)] mt-1 sidebar-wrap">
           北京航空航天大学
         </p>
 
-        <!-- Clean Vertical Contact List (NO phone, NO GitHub) -->
-        <ul class="w-full mt-5 space-y-2.5 text-left text-[12.5px] text-[var(--text-secondary)]">
-          <li class="flex items-start gap-2.5">
+        <!-- Vertical Contact List (Email, Scholar, Location, Advisor — NO phone/GitHub) -->
+        <ul class="w-full min-w-0 mt-5 space-y-2.5 text-left text-[12.5px] text-[var(--text-secondary)]">
+          <li class="flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="M22 6l-10 7L2 6"></path>
             </svg>
-            <a href="mailto:wzw090812@163.com" class="hover:text-[var(--accent)] transition-colors break-all">wzw090812@163.com</a>
+            <a href="mailto:wzw090812@163.com" class="hover:text-[var(--accent)] transition-colors sidebar-wrap min-w-0">wzw090812@163.com</a>
           </li>
-          <li class="flex items-start gap-2.5">
+          <li class="flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
               <path d="M12 14l6.16-3.42a12.08 12.08 0 01.66 6.48A11.95 11.95 0 0012 20.06a11.95 11.95 0 00-6.82-3 12.08 12.08 0 01.66-6.48L12 14z"></path>
@@ -747,40 +761,40 @@
               href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[var(--accent)] transition-colors"
+              class="hover:text-[var(--accent)] transition-colors sidebar-wrap min-w-0"
             >谷歌学术 (Google Scholar)</a>
           </li>
-          <li class="flex items-start gap-2.5">
+          <li class="flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
-            <span id="sidebarLocationText" class="leading-snug break-words">北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）</span>
+            <span id="sidebarLocationText" class="leading-snug sidebar-wrap min-w-0">北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）</span>
           </li>
-          <li class="flex items-start gap-2.5">
+          <li class="flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
-            <span id="sidebarAdvisorText" class="leading-snug">导师：王景璟 教授</span>
+            <span id="sidebarAdvisorText" class="leading-snug sidebar-wrap min-w-0">导师：王景璟 教授</span>
           </li>
         </ul>
 
         <!-- Research Interests Box -->
-        <div class="prism-inset w-full mt-6 rounded-2xl p-5 text-left">
+        <div class="prism-inset w-full min-w-0 mt-6 rounded-2xl p-5 text-left">
           <h2 id="interestsTitle" class="text-[13px] font-semibold text-[var(--text-primary)] mb-3">研究方向</h2>
-          <ul id="interestsList" class="space-y-1.5 text-[13px] text-[var(--text-secondary)] leading-relaxed break-words"></ul>
+          <ul id="interestsList" class="space-y-1.5 text-[13px] text-[var(--text-secondary)] leading-relaxed sidebar-wrap"></ul>
         </div>
 
         <!-- Personal Motto Epigraph -->
-        <blockquote class="motto-box break-words" id="sidebarMotto">
+        <blockquote class="motto-box" id="sidebarMotto">
           祝你快乐，祝你获得你想要的世俗的成功，祝你自洽，祝你永远理想主义。
           <span class="motto-break">祝你永远固执，破开所有质疑。</span>
         </blockquote>
       </aside>
 
-      <!-- RIGHT MAIN CONTENT AREA -->
-      <div id="mainContentArea" class="flex-1 min-w-0 w-full">
+      <!-- RIGHT MAIN CONTENT COLUMN (diagonal seam anchors cleanly to its left edge!) -->
+      <div id="mainContentArea" class="main-col flex-1 min-w-0 w-full">
 
         <!-- VIEW 1: ABOUT -->
         <section id="view-about" class="view-panel">
@@ -790,6 +804,13 @@
           <!-- Compact Metrics Strip -->
           <div id="metricsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8"></div>
 
+          <!-- Academic Service (Peer Reviewer) -->
+          <div class="mt-10 prism-card rounded-2xl p-5 sm:p-6">
+            <h3 id="serviceHeading" class="font-serif text-[20px] font-semibold tracking-tight text-[var(--text-primary)] mb-2.5">学术服务</h3>
+            <p id="serviceIntro" class="text-[13.5px] text-[var(--text-muted)] mb-3.5"></p>
+            <ul id="serviceList" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] text-[var(--text-secondary)]"></ul>
+          </div>
+
           <!-- Selected Publications -->
           <div class="mt-12">
             <div class="flex items-baseline justify-between gap-4 mb-5">
@@ -797,15 +818,6 @@
               <button type="button" onclick="switchView('publications')" id="viewAllPubsBtn" class="prism-link text-[13.5px] font-medium cursor-pointer whitespace-nowrap">查看全部 →</button>
             </div>
             <div id="selectedPubList" class="space-y-4"></div>
-          </div>
-
-          <!-- NEW: Academic Service (Peer Reviewer) -->
-          <div class="mt-12">
-            <h3 id="serviceHeading" class="font-serif text-[26px] font-semibold tracking-tight text-[var(--text-primary)] mb-4">学术服务</h3>
-            <div class="prism-card rounded-2xl p-5 sm:p-6">
-              <p id="serviceIntro" class="text-[13.5px] text-[var(--text-muted)] mb-4">长期担任以下国际期刊审稿人（Peer Reviewer）：</p>
-              <ul id="serviceList" class="space-y-2.5"></ul>
-            </div>
           </div>
         </section>
 
@@ -875,18 +887,24 @@
     </div>
   </main>
 
-  <!-- Minimalist Single-Row Footer -->
+  <!-- Full-Width Footer aligned to the EXACT same 2-column grid -->
   <footer id="siteFooter" class="prism-footer w-full mt-auto">
-    <div class="page-container py-8 flex flex-col lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-[96px] items-start lg:items-center gap-5">
-      <div id="footerLeft" class="flex items-center gap-2.5 text-[13px] text-[var(--text-muted)]">
-        <span id="footerName" class="font-serif font-semibold text-[var(--text-primary)]">王智伟</span>
-        <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">2026-12</span>
+    <div class="page-shell py-10 prism-grid lg:items-center">
+      <div id="footerLeft" class="space-y-1 max-w-[280px] min-w-0 sidebar-wrap">
+        <div class="flex items-center gap-2.5">
+          <span id="footerName" class="font-serif text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">王智伟</span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">2026-12</span>
+        </div>
+        <p id="footerAffiliation" class="text-[13px] text-[var(--text-muted)] leading-snug">北京航空航天大学 · 网络空间安全学院</p>
+        <p class="text-[11.5px] text-[var(--text-muted)] pt-0.5">
+          © 2026 <span id="footerCopyName">王智伟</span> · Inspired by <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer" class="prism-link">PRISM</a>
+        </p>
       </div>
 
-      <div id="footerRight" class="flex flex-wrap items-center lg:justify-end gap-x-5 gap-y-2 text-[13px] text-[var(--text-muted)]">
+      <div id="footerRight" class="flex flex-wrap items-center lg:justify-end gap-x-5 gap-y-2.5 text-[13px] text-[var(--text-muted)] min-w-0">
         <div class="inline-flex items-center gap-2">
           <button type="button" onclick="selectLanguage('zh')" class="hover:text-[var(--accent)] transition-colors cursor-pointer">#zh 中文版</button>
-          <span class="opacity-30">|</span>
+          <span class="text-[var(--border-hairline)]">|</span>
           <button type="button" onclick="selectLanguage('en')" class="hover:text-[var(--accent)] transition-colors cursor-pointer">#en English</button>
         </div>
         <a href="mailto:wzw090812@163.com" class="hover:text-[var(--accent)] transition-colors">Email</a>
@@ -919,12 +937,12 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-xs font-medium shadow-lg pointer-events-none opacity-0 translate-y-2 z-50"></div>
 
   <script>
     // ===========================
-    // Verified Academic Data
+    // Bilingual Data Definitions
     // ===========================
     const REVIEWER_JOURNALS = [
       { abbr: 'IoTJ', name: 'IEEE Internet of Things Journal' },
@@ -963,14 +981,14 @@
         `,
         metrics: [
           { value: '1/135', label: '专业排名' },
-          { value: '5', label: '发表论文' },
+          { value: '5', label: '发表论文 (一作 3)' },
           { value: '20', label: '荣誉奖励' },
           { value: '3', label: '受理发明专利' },
         ],
+        serviceHeading: '学术服务',
+        serviceIntro: '担任以下国际学术期刊的审稿人（Peer Reviewer）：',
         selectedPubHeading: '代表性论文',
         viewAll: '查看全部 →',
-        serviceHeading: '学术服务',
-        serviceIntro: '担任以下国际学术期刊审稿人（Peer Reviewer）：',
         pubsHeading: '论文发表',
         pubsSubtitle: '第一作者 3 篇 · 合作论文 2 篇 · 受理发明专利 3 项',
         searchPlaceholder: '搜索标题、作者或期刊…',
@@ -989,19 +1007,40 @@
         awardsSubtitle: '累计获得荣誉奖励 20 项（已特别标注国家级、省部级及全学院唯一奖项）',
         awardFilters: [
           { key: 'all', label: '全部 (20)' },
-          { key: 'national', label: '国家级' },
-          { key: 'provincial', label: '省部级' },
-          { key: 'university', label: '校级' },
-          { key: 'department', label: '院级' },
+          { key: 'national', label: '国家级 (1)' },
+          { key: 'provincial', label: '省部级 (2)' },
+          { key: 'university', label: '校级 (16)' },
+          { key: 'department', label: '院级 (1)' },
         ],
         projectsHeading: '科研项目与学科竞赛',
-        projectsSubtitle: '累计主持/参与科研项目与学科竞赛 9 项',
+        projectsSubtitle: '主持省部级科研项目 1 项，参与国家级 / 省部级 / 校级竞赛与项目 8 项',
         cvHeading: '个人简历',
-        cvSubtitle: '王智伟 · 北京航空航天大学网络空间安全学院',
+        cvSubtitle: '教育背景、学术成果、审稿服务与荣誉概览',
         printBtn: '打印 / 导出 PDF',
         copyBibtex: '复制 BibTeX',
-        copiedBibtex: '已复制 BibTeX 引用',
+        copiedBibtex: '已复制 BibTeX 到剪贴板',
         cvHtml: `
+          <div class="prism-card rounded-2xl p-6">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)] mb-4">学术概况</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--accent)]">1/135</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">专业排名</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">5</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">发表论文 (一作 3)</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">20</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">荣誉奖励</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">3</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">受理发明专利</div>
+              </div>
+            </div>
+          </div>
           <div class="prism-card rounded-2xl p-6 space-y-3">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">教育背景</h3>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
@@ -1016,17 +1055,17 @@
             <p class="text-[13px] text-[var(--text-secondary)]">北京市优秀毕业生 · 本科生优秀毕业设计</p>
           </div>
           <div class="prism-card rounded-2xl p-6 space-y-2.5">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">学术服务（期刊审稿人）</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
+              ${REVIEWER_JOURNALS.map(j => `<li><em>${j.name}</em> (${j.abbr})</li>`).join('')}
+            </ul>
+          </div>
+          <div class="prism-card rounded-2xl p-6 space-y-2.5">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">科研成果概览</h3>
             <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
               <li>发表学术论文 <strong>5 篇</strong>（IEEE JSTSP 中科院一区 TOP、电子学报 CCF-T1、通信学报 CCF-T1 期刊优文推荐等），受理发明专利 <strong>3 项</strong>。</li>
               <li>主持 2024 年度北京市自然科学基金本科生“启研”计划项目（已结项）。</li>
               <li>代表性荣誉：国家奖学金、首都前沿学术成果、北京市优秀毕业生、燕宝奖学金（全学院唯一）、海信奖学金（全学院唯一）。</li>
-            </ul>
-          </div>
-          <div class="prism-card rounded-2xl p-6 space-y-2.5">
-            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">学术服务（期刊审稿人）</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
-              ${REVIEWER_JOURNALS.map(j => `<li><em>${j.name}</em> (${j.abbr})</li>`).join('')}
             </ul>
           </div>
           <div class="prism-card rounded-2xl p-6 space-y-2">
@@ -1066,14 +1105,14 @@
         `,
         metrics: [
           { value: '1/135', label: 'Program Rank' },
-          { value: '5', label: 'Publications' },
+          { value: '5', label: 'Papers (3 First-Author)' },
           { value: '20', label: 'Honors & Awards' },
           { value: '3', label: 'Pending Patents' },
         ],
+        serviceHeading: 'Academic Service',
+        serviceIntro: 'Invited Peer Reviewer for the following IEEE journals:',
         selectedPubHeading: 'Selected Publications',
         viewAll: 'View All →',
-        serviceHeading: 'Academic Service',
-        serviceIntro: 'Peer Reviewer for the following international journals:',
         pubsHeading: 'Publications',
         pubsSubtitle: '3 First-Author · 2 Co-Authored · 3 Pending Invention Patents',
         searchPlaceholder: 'Search title, author, or venue…',
@@ -1092,19 +1131,40 @@
         awardsSubtitle: '20 honors in total, with top 5 signature awards distinctly highlighted',
         awardFilters: [
           { key: 'all', label: 'All (20)' },
-          { key: 'national', label: 'National' },
-          { key: 'provincial', label: 'Provincial' },
-          { key: 'university', label: 'University' },
-          { key: 'department', label: 'Department' },
+          { key: 'national', label: 'National (1)' },
+          { key: 'provincial', label: 'Provincial (2)' },
+          { key: 'university', label: 'University (16)' },
+          { key: 'department', label: 'Department (1)' },
         ],
         projectsHeading: 'Projects & Competitions',
-        projectsSubtitle: '9 research projects and academic competitions',
+        projectsSubtitle: '1 provincial research grant (PI) and 8 competitions & innovation projects',
         cvHeading: 'Curriculum Vitae',
-        cvSubtitle: 'Zhiwei Wang · School of Cyber Science and Technology, Beihang University',
+        cvSubtitle: 'Education, academic highlights, peer review service, and honors overview',
         printBtn: 'Print / Save as PDF',
         copyBibtex: 'Copy BibTeX',
         copiedBibtex: 'BibTeX copied to clipboard',
         cvHtml: `
+          <div class="prism-card rounded-2xl p-6">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)] mb-4">Academic Highlights</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--accent)]">1/135</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Program Rank</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">5</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Papers (3 First-Author)</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">20</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Honors & Awards</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">3</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Pending Patents</div>
+              </div>
+            </div>
+          </div>
           <div class="prism-card rounded-2xl p-6 space-y-3">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Education</h3>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
@@ -1119,17 +1179,17 @@
             <p class="text-[13px] text-[var(--text-secondary)]">Beijing Outstanding Graduate · Excellent Undergraduate Thesis</p>
           </div>
           <div class="prism-card rounded-2xl p-6 space-y-2.5">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Academic Service (Peer Reviewer)</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
+              ${REVIEWER_JOURNALS.map(j => `<li><em>${j.name}</em> (${j.abbr})</li>`).join('')}
+            </ul>
+          </div>
+          <div class="prism-card rounded-2xl p-6 space-y-2.5">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Research Summary</h3>
             <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
               <li>Published <strong>5 papers</strong> (incl. IEEE JSTSP, Acta Electronica Sinica, Journal on Communications) and filed <strong>3 invention patents</strong>.</li>
               <li>Principal Investigator of the 2024 Beijing Natural Science Foundation Undergraduate “Qiyan” Project (Completed).</li>
               <li>Selected Honors: National Scholarship, Capital Frontier Academic Achievement, Beijing Outstanding Graduate, Yanbao &amp; Hisense Fellowships (Sole in School).</li>
-            </ul>
-          </div>
-          <div class="prism-card rounded-2xl p-6 space-y-2.5">
-            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Academic Service (Peer Reviewer)</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
-              ${REVIEWER_JOURNALS.map(j => `<li><em>${j.name}</em> (${j.abbr})</li>`).join('')}
             </ul>
           </div>
           <div class="prism-card rounded-2xl p-6 space-y-2">
@@ -1164,7 +1224,7 @@
         },
         badges: {
           zh: ['JCR Q1', '中科院一区 TOP', '第一作者'],
-          en: ['JCR Q1', 'CAS Q1 TOP', 'First Author'],
+          en: ['JCR Q1', 'CAS Tier 1 TOP', 'First Author'],
         },
         summary: {
           zh: '针对低空动态场景下的 MIMO-ISAC 系统，提出联合发射波束成形与接收滤波器交替优化框架。',
@@ -1191,8 +1251,8 @@
           en: '<strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, J. Wang, Z. Si, J. Chen, G. Wu, C. Jiang',
         },
         venue: {
-          zh: '电子学报, 2026, 54(6): 2637–2648',
-          en: 'Acta Electronica Sinica, 2026, 54(6): 2637–2648',
+          zh: '电子学报, 2026, 54(06): 2637–2648',
+          en: 'Acta Electronica Sinica, 2026, 54(06): 2637–2648',
         },
         badges: {
           zh: ['CCF-T1', '第一作者'],
@@ -1206,7 +1266,7 @@
           zh: '针对低空安全场景中的恶意窃听威胁，构建了最小化渐近 CRB 之和的多约束优化模型；利用变量分裂技术解耦复杂约束，采用高效 ADPM 算法迭代求解。',
           en: 'Formulates a multi-constraint optimization minimizing the sum of asymptotic CRBs under eavesdropping threats, solved via variable splitting and an efficient ADPM algorithm.',
         },
-        bibtex: `@article{wang2026adpm,\n  author  = {Wang, Zhiwei and Wang, Jingjing and Si, Zhichun and Chen, Jianrui and Wu, Guang and Jiang, Chunxiao},\n  title   = {ADPM-Based Secure Beamforming Design Method for Low-Altitude Integrated Sensing and Communication},\n  journal = {Acta Electronica Sinica},\n  volume  = {54},\n  number  = {6},\n  pages   = {2637--2648},\n  year    = {2026}\n}`,
+        bibtex: `@article{wang2026adpm,\n  author  = {Wang, Zhiwei and Wang, Jingjing and Si, Zhichun and Chen, Jianrui and Wu, Guang and Jiang, Chunxiao},\n  title   = {ADPM-Based Secure Beamforming Design Method for Low-Altitude Integrated Sensing and Communication},\n  journal = {Acta Electronica Sinica (电子学报)},\n  volume  = {54},\n  number  = {6},\n  pages   = {2637--2648},\n  year    = {2026}\n}`,
       },
       {
         id: 'joc2026',
@@ -1223,12 +1283,12 @@
           en: 'J. Wang, <strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, C. Gao, J. Chen, H. Du, C. Jiang',
         },
         venue: {
-          zh: '通信学报, 2026, 47(9): 269–285',
-          en: 'Journal on Communications, 2026, 47(9): 269–285',
+          zh: '通信学报, 2026, 47(09): 269–285',
+          en: 'Journal on Communications, 2026, 47(09): 269–285',
         },
         badges: {
           zh: ['CCF-T1', '期刊优文推荐', '学生第一作者'],
-          en: ['CCF-T1', 'Featured Paper', 'Student First Author'],
+          en: ['CCF-T1', 'Recommended Paper', 'Student First Author'],
         },
         summary: {
           zh: '系统综述城市低空安全防护反无人机技术，提炼五阶段工作流程并展望 5G/6G 通感网络演进趋势。',
@@ -1238,7 +1298,7 @@
           zh: '剖析“感知难、识别难、反制难”三大挑战与“人-机”双维威胁分级特性；全面梳理多源探测、身份行为识别及软硬杀伤中和技术，展望融合 5G/6G 通感网络与 AI 原生架构的未来趋势。',
           en: 'Analyzes key challenges and dual human-UAV threat taxonomies across detection, identification, and neutralization, highlighting future 5G/6G ISAC and AI-native trends.',
         },
-        bibtex: `@article{wang2026cuav,\n  author  = {Wang, Jingjing and Wang, Zhiwei and Gao, Chang and Chen, Jianrui and Du, Haohua and Jiang, Chunxiao},\n  title   = {Counter-UAV Technology for Urban Low-Altitude Security: From Detection, Identification to Neutralization},\n  journal = {Journal on Communications},\n  volume  = {47},\n  number  = {9},\n  pages   = {269--285},\n  year    = {2026}\n}`,
+        bibtex: `@article{wang2026cuav,\n  author  = {Wang, Jingjing and Wang, Zhiwei and Gao, Chang and Chen, Jianrui and Du, Haohua and Jiang, Chunxiao},\n  title   = {Counter-UAV Technology for Urban Low-Altitude Security: From Detection, Identification to Neutralization},\n  journal = {Journal on Communications (通信学报)},\n  volume  = {47},\n  number  = {9},\n  pages   = {269--285},\n  year    = {2026}\n}`,
       },
       {
         id: 'scis2026',
@@ -1336,14 +1396,24 @@
     ];
 
     // ===========================
-    // State & Utilities
+    // State & Seam Position Engine
     // ===========================
     let currentLang = 'zh';
+    let currentView = 'about';
     let currentPubFilter = 'all';
     let currentAwardFilter = 'all';
     let currentSearch = '';
     let activeBibtex = '';
     let toastTimer = null;
+
+    function updateSeamPosition() {
+      const mainCol = document.getElementById('mainContentArea');
+      if (!mainCol) return;
+      const rect = mainCol.getBoundingClientRect();
+      if (rect.left > 0) {
+        document.documentElement.style.setProperty('--seam-x', `${Math.round(rect.left)}px`);
+      }
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1377,6 +1447,7 @@
         btn.classList.toggle('active', btn.dataset.themeBtn === valid);
       });
       localStorage.setItem('prism-theme-v4', valid);
+      requestAnimationFrame(updateSeamPosition);
     }
 
     function copyLangUrl(lang) {
@@ -1391,6 +1462,7 @@
     }
 
     function switchView(view) {
+      currentView = view;
       ['about', 'publications', 'awards', 'projects', 'cv'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
@@ -1398,17 +1470,17 @@
         btn.classList.toggle('active', btn.dataset.view === view);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(updateSeamPosition);
     }
 
     // ===========================
     // Renderers
     // ===========================
     function renderService() {
-      const list = document.getElementById('serviceList');
-      list.innerHTML = REVIEWER_JOURNALS.map(j => `
-        <li class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[var(--text-secondary)]">
-          <span class="italic text-[var(--text-primary)]">${j.name}</span>
-          <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">${j.abbr}</span>
+      document.getElementById('serviceList').innerHTML = REVIEWER_JOURNALS.map(j => `
+        <li class="flex items-start gap-2.5 leading-snug">
+          <span class="mt-0.5 inline-flex shrink-0 items-center px-1.5 py-0.5 rounded text-[10.5px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)]">${j.abbr}</span>
+          <span class="italic text-[var(--text-secondary)]">${j.name}</span>
         </li>
       `).join('');
     }
@@ -1585,6 +1657,10 @@
       document.getElementById('sidebarMotto').innerHTML = d.mottoHtml;
 
       document.getElementById('footerName').textContent = d.name;
+      document.getElementById('footerCopyName').textContent = d.name;
+      document.getElementById('footerAffiliation').textContent = lang === 'zh'
+        ? '北京航空航天大学 · 网络空间安全学院'
+        : 'Beihang University · School of Cyber Science and Technology';
       document.getElementById('backToTopBtn').textContent = lang === 'zh' ? '↑ 顶部' : '↑ Top';
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1603,10 +1679,12 @@
         </div>
       `).join('');
 
-      document.getElementById('selectedPubHeading').textContent = d.selectedPubHeading;
-      document.getElementById('viewAllPubsBtn').textContent = d.viewAll;
       document.getElementById('serviceHeading').textContent = d.serviceHeading;
       document.getElementById('serviceIntro').textContent = d.serviceIntro;
+      renderService();
+
+      document.getElementById('selectedPubHeading').textContent = d.selectedPubHeading;
+      document.getElementById('viewAllPubsBtn').textContent = d.viewAll;
       document.getElementById('pubsHeading').textContent = d.pubsHeading;
       document.getElementById('pubsSubtitle').textContent = d.pubsSubtitle;
       document.getElementById('pubSearchInput').placeholder = d.searchPlaceholder;
@@ -1620,11 +1698,11 @@
       document.getElementById('cvBody').innerHTML = d.cvHtml;
       document.getElementById('copyBibtexBtn').textContent = d.copyBibtex;
 
-      renderService();
       renderFilterBars();
       renderPublications();
       renderAwards();
       renderProjects();
+      requestAnimationFrame(updateSeamPosition);
     }
 
     function selectLanguage(lang) {
@@ -1659,6 +1737,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(localStorage.getItem('prism-theme-v4') || 'split');
       applyLanguage(window.location.hash === '#en' ? 'en' : 'zh', false);
+      updateSeamPosition();
+
+      window.addEventListener('resize', updateSeamPosition);
+      window.addEventListener('load', updateSeamPosition);
 
       document.getElementById('langMenuBtn').addEventListener('click', e => {
         e.stopPropagation();
