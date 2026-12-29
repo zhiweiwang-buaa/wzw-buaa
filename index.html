@@ -169,11 +169,6 @@
 
     /* ===========================
        Overlap-Proof Diagonal Split-Tone Backdrop
-       Anchored directly to .main-col left edge (--seam-x)
-       With 96px column gap:
-         - Sidebar ends at:  --seam-x - 96px
-         - Top seam at:      --seam-x - 18px  (78px pure white buffer)
-         - Bottom seam at:   --seam-x - 72px  (24px pure white buffer)
     =========================== */
     #split-backdrop {
       display: none;
@@ -300,7 +295,7 @@
       }
     }
 
-    /* Mobile Split Mode (clean vertical light-top / navy-bottom flow) */
+    /* Mobile Split Mode */
     @media (max-width: 1023px) {
       html[data-theme="split"] #topHeader {
         background-color: rgba(255, 255, 255, 0.94);
@@ -335,7 +330,7 @@
     }
 
     /* ===========================
-       Navbar (Transparent on Desktop Split Mode — ZERO horizontal break)
+       Navbar
     =========================== */
     .prism-nav {
       background-color: var(--bg-nav);
@@ -481,14 +476,28 @@
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .prism-link {
+    .prism-link,
+    .accent-link {
       color: var(--accent);
       text-decoration: none;
       border-bottom: 1px solid transparent;
       transition: border-color 0.15s ease;
     }
 
-    .prism-link:hover {
+    .prism-link:hover,
+    .accent-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
       border-bottom-color: var(--accent);
     }
 
@@ -609,16 +618,6 @@
         background: #ffffff !important;
       }
     }
-  .contact-item a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-}
-.contact-item a:hover {
-  color: var(--accent, #9e7332);
-  border-bottom-color: var(--accent, #9e7332);
-}
   </style>
 </head>
 <body>
@@ -629,7 +628,7 @@
   </div>
 
   <!-- ===========================
-       Top Sticky Navbar (Left side completely EMPTY — no name)
+       Top Sticky Navbar
   =========================== -->
   <header id="topHeader" class="prism-nav sticky top-0 z-40">
     <div class="page-shell h-16 flex items-center justify-end">
@@ -720,9 +719,9 @@
   <main class="flex-1 w-full page-shell pt-0 lg:pt-12 pb-16 sm:pb-20">
     <div class="prism-grid">
 
-      <!-- LEFT STICKY SIDEBAR (max-width 280px, strictly inside white area) -->
+      <!-- LEFT STICKY SIDEBAR -->
       <aside id="sidebarAside" class="w-full max-w-[280px] min-w-0 mx-auto lg:mx-0 lg:sticky lg:top-24 flex flex-col items-center text-center">
-        <!-- Avatar with Automatic Local Image + Fallback ZW Monogram -->
+        <!-- Avatar -->
         <div class="avatar-frame flex items-center justify-center mb-5 shrink-0">
           <img
             src="./avatar.jpg"
@@ -752,16 +751,16 @@
           北京航空航天大学
         </p>
 
-        <!-- Vertical Contact List (Email, Scholar, Location, Advisor — NO phone/GitHub) -->
+        <!-- Vertical Contact List -->
         <ul class="w-full min-w-0 mt-5 space-y-2.5 text-left text-[12.5px] text-[var(--text-secondary)]">
-          <li class="flex items-start gap-2.5 min-w-0">
+          <li class="contact-item flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="M22 6l-10 7L2 6"></path>
             </svg>
-            <a href="mailto:wzw090812@163.com" class="hover:text-[var(--accent)] transition-colors sidebar-wrap min-w-0">wzw090812@163.com</a>
+            <a href="mailto:wzw090812@163.com" class="sidebar-wrap min-w-0">wzw090812@163.com</a>
           </li>
-          <li class="flex items-start gap-2.5 min-w-0">
+          <li class="contact-item flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
               <path d="M12 14l6.16-3.42a12.08 12.08 0 01.66 6.48A11.95 11.95 0 0012 20.06a11.95 11.95 0 00-6.82-3 12.08 12.08 0 01.66-6.48L12 14z"></path>
@@ -771,22 +770,22 @@
               href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[var(--accent)] transition-colors sidebar-wrap min-w-0"
+              class="sidebar-wrap min-w-0"
             >谷歌学术 (Google Scholar)</a>
           </li>
-          <li class="flex items-start gap-2.5 min-w-0">
+          <li class="contact-item flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
             <span id="sidebarLocationText" class="leading-snug sidebar-wrap min-w-0">北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）</span>
           </li>
-          <li class="flex items-start gap-2.5 min-w-0">
+          <li class="contact-item flex items-start gap-2.5 min-w-0">
             <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
-            <span id="sidebarAdvisorText" class="leading-snug sidebar-wrap min-w-0">导师：王景璟 教授</span>
+            <span id="sidebarAdvisorText" class="leading-snug sidebar-wrap min-w-0">导师：<a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer">王景璟 教授</a></span>
           </li>
         </ul>
 
@@ -803,7 +802,7 @@
         </blockquote>
       </aside>
 
-      <!-- RIGHT MAIN CONTENT COLUMN (diagonal seam anchors cleanly to its left edge!) -->
+      <!-- RIGHT MAIN CONTENT COLUMN -->
       <div id="mainContentArea" class="main-col flex-1 min-w-0 w-full">
 
         <!-- VIEW 1: ABOUT -->
@@ -897,7 +896,7 @@
     </div>
   </main>
 
-  <!-- Full-Width Footer aligned to the EXACT same 2-column grid -->
+  <!-- Full-Width Footer -->
   <footer id="siteFooter" class="prism-footer w-full mt-auto">
     <div class="page-shell py-10 prism-grid lg:items-center">
       <div id="footerLeft" class="space-y-1 max-w-[280px] min-w-0 sidebar-wrap">
@@ -980,7 +979,7 @@
         aboutHeading: '关于我',
         aboutHtml: `
           <p>
-            我是<span class="text-[var(--text-primary)] font-medium">北京航空航天大学网络空间安全学院</span>的硕士研究生（2025.09–至今），师从<span class="text-[var(--accent)] font-medium"><a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer" class="accent-link">王景璟 教授</a></span>。我的主要研究方向为<span class="text-[var(--text-primary)] font-medium">信号处理</span>、<span class="text-[var(--text-primary)] font-medium">通感一体化（ISAC）</span>以及<span class="text-[var(--text-primary)] font-medium">微波线性模拟计算机（MiLAC）</span>。
+            我是<span class="text-[var(--text-primary)] font-medium">北京航空航天大学网络空间安全学院</span>的硕士研究生（2025.09–至今），师从<a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer" class="accent-link font-medium">王景璟 教授</a>。我的主要研究方向为<span class="text-[var(--text-primary)] font-medium">信号处理</span>、<span class="text-[var(--text-primary)] font-medium">通感一体化（ISAC）</span>以及<span class="text-[var(--text-primary)] font-medium">微波线性模拟计算机（MiLAC）</span>。
           </p>
           <p>
             在此之前，我于 2021.09–2025.06 在北京航空航天大学网络空间安全学院获得工学学士学位。研究生阶段专业排名 <span class="text-[var(--text-primary)] font-medium">1 / 135</span>，目前以第一作者身份发表论文 <span class="text-[var(--text-primary)] font-medium">3 篇</span>（含导师一作学生一作）、合作论文 <span class="text-[var(--text-primary)] font-medium">2 篇</span>，受理发明专利 <span class="text-[var(--text-primary)] font-medium">3 项</span>。
@@ -1057,7 +1056,7 @@
               <span class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院（硕士）</span>
               <span class="font-mono text-xs text-[var(--text-muted)]">2025.09 – 至今</span>
             </div>
-            <p class="text-[13px] text-[var(--text-secondary)]">导师：王景璟 教授 · 专业排名：1/135 · 研究方向：信号处理、通感一体化 (ISAC)、微波线性模拟计算机 (MiLAC)</p>
+            <p class="text-[13px] text-[var(--text-secondary)]">导师：<a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer" class="accent-link">王景璟 教授</a> · 专业排名：1/135 · 研究方向：信号处理、通感一体化 (ISAC)、微波线性模拟计算机 (MiLAC)</p>
             <div class="border-t border-[var(--border-hairline)] pt-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
               <span class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院（本科）</span>
               <span class="font-mono text-xs text-[var(--text-muted)]">2021.09 – 2025.06</span>
@@ -1083,7 +1082,7 @@
             <p class="text-[13.5px] text-[var(--text-secondary)]">电子邮箱：<a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a></p>
             <p class="text-[13.5px] text-[var(--text-secondary)]">谷歌学术：<a href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer" class="prism-link">Google Scholar 主页</a></p>
             <p class="text-[13.5px] text-[var(--text-secondary)]">地址：北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）</p>
-            <p class="text-[13.5px] text-[var(--text-secondary)]">导师：王景璟 教授</p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">导师：<a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer" class="accent-link">王景璟 教授</a></p>
           </div>
         `,
       },
@@ -1095,7 +1094,7 @@
         scholarText: 'Google Scholar',
         scholarUrl: 'https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=en',
         locationText: 'First Hall, School of Cyber Science and Technology, Beihang University, Beijing',
-        advisorText: 'Advisor: <a href="[https://cst.buaa.edu.cn/info/1127/2311.htm](https://cst.buaa.edu.cn/info/1127/2311.htm)" target="_blank" rel="noopener noreferrer">Prof. Jingjing Wang</a>',
+        advisorText: 'Advisor: <a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer">Prof. Jingjing Wang</a>',
         interestsTitle: 'Research Interests',
         interests: ['Signal Processing', 'Integrated Sensing and Communication (ISAC)', 'Microwave Linear Analog Computers (MiLACs)'],
         mottoHtml: 'May you be happy, achieve the worldly success you seek, stay at peace with yourself, and remain forever idealistic.<span class="motto-break">May you stay stubborn enough to break through every doubt.</span>',
@@ -1104,7 +1103,7 @@
         aboutHeading: 'About',
         aboutHtml: `
           <p>
-            I am an M.S. student at the <span class="text-[var(--text-primary)] font-medium">School of Cyber Science and Technology, Beihang University</span> (2025.09–Present), advised by <span class="text-[var(--accent)] font-medium">Prof. Jingjing Wang</span>. My research focuses on <span class="text-[var(--text-primary)] font-medium">Signal Processing</span>, <span class="text-[var(--text-primary)] font-medium">Integrated Sensing and Communication (ISAC)</span>, and <span class="text-[var(--text-primary)] font-medium">Microwave Linear Analog Computers (MiLACs)</span>.
+            I am an M.S. student at the <span class="text-[var(--text-primary)] font-medium">School of Cyber Science and Technology, Beihang University</span> (2025.09–Present), advised by <a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer" class="accent-link font-medium">Prof. Jingjing Wang</a>. My research focuses on <span class="text-[var(--text-primary)] font-medium">Signal Processing</span>, <span class="text-[var(--text-primary)] font-medium">Integrated Sensing and Communication (ISAC)</span>, and <span class="text-[var(--text-primary)] font-medium">Microwave Linear Analog Computers (MiLACs)</span>.
           </p>
           <p>
             Previously, I received my B.Eng. degree from the same school (2021.09–2025.06). I currently rank <span class="text-[var(--text-primary)] font-medium">1 / 135</span> in my graduate cohort, with <span class="text-[var(--text-primary)] font-medium">3 first-author papers</span>, <span class="text-[var(--text-primary)] font-medium">2 co-authored papers</span>, and <span class="text-[var(--text-primary)] font-medium">3 pending invention patents</span>.
@@ -1207,7 +1206,7 @@
             <p class="text-[13.5px] text-[var(--text-secondary)]">Email: <a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a></p>
             <p class="text-[13.5px] text-[var(--text-secondary)]">Scholar: <a href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="prism-link">Google Scholar Profile</a></p>
             <p class="text-[13.5px] text-[var(--text-secondary)]">Location: First Hall, School of Cyber Science and Technology, Beihang University, Beijing</p>
-            <p class="text-[13.5px] text-[var(--text-secondary)]">Advisor: Prof. Jingjing Wang</p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">Advisor: <a href="https://cst.buaa.edu.cn/info/1127/2311.htm" target="_blank" rel="noopener noreferrer" class="accent-link">Prof. Jingjing Wang</a></p>
           </div>
         `,
       },
@@ -1661,7 +1660,7 @@
       document.getElementById('sidebarScholarLink').href = d.scholarUrl;
       document.getElementById('footerScholarLink').href = d.scholarUrl;
       document.getElementById('sidebarLocationText').textContent = d.locationText;
-      document.getElementById('sidebarAdvisorText').textContent = d.advisorText;
+      document.getElementById('sidebarAdvisorText').innerHTML = d.advisorText;
       document.getElementById('interestsTitle').textContent = d.interestsTitle;
       document.getElementById('interestsList').innerHTML = d.interests.map(i => `<li>${i}</li>`).join('');
       document.getElementById('sidebarMotto').innerHTML = d.mottoHtml;
