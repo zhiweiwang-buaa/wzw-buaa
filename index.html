@@ -133,7 +133,7 @@
     }
 
     /* ===========================
-       Diagonal Split-Tone Backdrop (Consistent 8% Slope)
+       Diagonal Split-Tone Backdrop (Unified Full-Viewport Gradient)
     =========================== */
     .split-backdrop {
       display: none;
@@ -144,44 +144,38 @@
     }
 
     @media (min-width: 1024px) {
+      html[data-theme="split"] {
+        --split-bg-image: linear-gradient(
+          98deg,
+          #ffffff 0%,
+          #ffffff calc(38.5% - 1px),
+          rgba(212, 168, 93, 0.42) calc(38.5% - 1px),
+          rgba(212, 168, 93, 0.42) 38.5%,
+          #0b1120 38.5%,
+          #0b1120 100%
+        );
+        --split-nav-bg-image: linear-gradient(
+          98deg,
+          rgba(255, 255, 255, 0.90) 0%,
+          rgba(255, 255, 255, 0.90) calc(38.5% - 1px),
+          rgba(212, 168, 93, 0.42) calc(38.5% - 1px),
+          rgba(212, 168, 93, 0.42) 38.5%,
+          rgba(11, 17, 32, 0.90) 38.5%,
+          rgba(11, 17, 32, 0.90) 100%
+        );
+      }
+
       html[data-theme="split"] body {
-        background-color: #ffffff;
+        background-color: #0b1120;
+        background-image: var(--split-bg-image);
+        background-size: 100vw 100vh;
+        background-position: 0 0;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
       }
 
       html[data-theme="split"] .split-backdrop {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background-color: #ffffff;
-      }
-
-      /* 8% slope diagonal cut: 42% at top edge -> 34% at bottom edge */
-      .split-navy-layer {
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(ellipse 55% 45% at 92% 6%, #13213e 0%, transparent 65%),
-          #0b1120;
-        clip-path: polygon(42% 0%, 100% 0%, 100% 100%, 34% 100%);
-      }
-
-      .split-edge-sheen {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(212, 168, 93, 0.28) 0%,
-          rgba(148, 163, 184, 0.14) 50%,
-          rgba(212, 168, 93, 0.16) 100%
-        );
-        clip-path: polygon(
-          calc(42% - 1px) 0%,
-          calc(42% + 1px) 0%,
-          calc(34% + 1px) 100%,
-          calc(34% - 1px) 100%
-        );
+        display: none;
       }
     }
 
@@ -287,7 +281,7 @@
         background-color: transparent;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        border-bottom: none;
+        border-bottom: 1px solid transparent;
       }
 
       html[data-theme="split"] .prism-nav::before {
@@ -299,27 +293,17 @@
         height: 64px;
         z-index: -1;
         pointer-events: none;
-        background: rgba(255, 255, 255, 0.90);
+        background-image: var(--split-nav-bg-image);
+        background-size: 100vw 100vh;
+        background-position: 0 0;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        clip-path: polygon(0% 0%, 42% 0%, calc(42% - 8vh * 0.08 * 0) 100%, 0% 100%);
-        /* Exact match to fixed 100vh layer slope: (42% - 34%) = 8% across 100vh */
-        clip-path: polygon(0% 0%, 42% 0%, calc(42% - 5.12px) 64px, 0% 64px);
       }
 
       html[data-theme="split"] .prism-nav::after {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 64px;
-        z-index: -1;
-        pointer-events: none;
-        background: rgba(11, 17, 32, 0.90);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        clip-path: polygon(42% 0%, 100% 0%, 100% 64px, calc(42% - 5.12px) 64px);
+        display: none;
       }
 
       html[data-theme="split"] .prism-nav.scrolled {
