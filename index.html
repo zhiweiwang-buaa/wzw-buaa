@@ -38,9 +38,9 @@
     :root,
     html[data-theme="light"] {
       --bg-page: #ffffff;
-      --bg-nav: rgba(255, 255, 255, 0.88);
+      --bg-nav: rgba(255, 255, 255, 0.90);
       --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
+      --bg-subtle: #f4f6f9;
       --bg-footer: #f8fafc;
       --bg-pill-active: #f4efe6;
       --text-primary: #0f172a;
@@ -54,6 +54,22 @@
       --accent-hover-border: rgba(158, 115, 50, 0.42);
       --badge-bg: #f1f5f9;
       --badge-text: #334155;
+
+      /* Highlight tokens (Light) */
+      --hl-gold-bg: rgba(158, 115, 50, 0.08);
+      --hl-gold-border: #9e7332;
+      --hl-gold-badge-bg: rgba(158, 115, 50, 0.16);
+      --hl-gold-badge-text: #855e24;
+
+      --hl-ice-bg: rgba(51, 92, 129, 0.07);
+      --hl-ice-border: #335c81;
+      --hl-ice-badge-bg: rgba(51, 92, 129, 0.13);
+      --hl-ice-badge-text: #274866;
+
+      --hl-champ-bg: rgba(158, 115, 50, 0.05);
+      --hl-champ-border: #b88e4c;
+      --hl-champ-badge-border: rgba(158, 115, 50, 0.48);
+
       --font-serif: 'Noto Serif SC', 'Lora', Georgia, serif;
       --font-sans: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     }
@@ -65,12 +81,12 @@
 
     html[data-theme="dark"] {
       --bg-page: #0b1120;
-      --bg-nav: rgba(11, 17, 32, 0.88);
+      --bg-nav: rgba(11, 17, 32, 0.90);
       --bg-card: #111a2e;
       --bg-subtle: #16223a;
       --bg-footer: #080d1a;
       --bg-pill-active: rgba(212, 168, 93, 0.16);
-      --text-primary: #f8fafc;
+      --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --border-hairline: #1e293b;
@@ -81,6 +97,21 @@
       --accent-hover-border: rgba(212, 168, 93, 0.45);
       --badge-bg: #1e293b;
       --badge-text: #cbd5e1;
+
+      /* Highlight tokens (Dark) */
+      --hl-gold-bg: rgba(212, 168, 93, 0.10);
+      --hl-gold-border: #d4a85d;
+      --hl-gold-badge-bg: rgba(212, 168, 93, 0.22);
+      --hl-gold-badge-text: #f0cf8f;
+
+      --hl-ice-bg: rgba(122, 162, 196, 0.09);
+      --hl-ice-border: #7aa2c4;
+      --hl-ice-badge-bg: rgba(122, 162, 196, 0.18);
+      --hl-ice-badge-text: #bdd6eb;
+
+      --hl-champ-bg: rgba(212, 168, 93, 0.06);
+      --hl-champ-border: #d4a85d;
+      --hl-champ-badge-border: rgba(212, 168, 93, 0.55);
     }
 
     * {
@@ -102,7 +133,7 @@
     }
 
     /* ===========================
-       Diagonal Split-Tone Backdrop
+       Diagonal Split-Tone Backdrop (Consistent 8% Slope)
     =========================== */
     .split-backdrop {
       display: none;
@@ -126,35 +157,34 @@
         background-color: #ffffff;
       }
 
+      /* 8% slope diagonal cut: 42% at top edge -> 34% at bottom edge */
       .split-navy-layer {
         position: absolute;
         inset: 0;
         background:
           radial-gradient(ellipse 55% 45% at 92% 6%, #13213e 0%, transparent 65%),
           #0b1120;
-        /* Exact 8% slope: x(y) = 50% - 208px - 0.08 * y */
-        clip-path: polygon(
-          calc(50% - 208px) 0%,
-          100% 0%,
-          100% 100%,
-          calc(50% - 208px - 8vh) 100%
-        );
+        clip-path: polygon(42% 0%, 100% 0%, 100% 100%, 34% 100%);
       }
 
       .split-edge-sheen {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(212, 168, 93, 0.22) 0%, rgba(148, 163, 184, 0.14) 50%, rgba(212, 168, 93, 0.12) 100%);
+        background: linear-gradient(
+          180deg,
+          rgba(212, 168, 93, 0.28) 0%,
+          rgba(148, 163, 184, 0.14) 50%,
+          rgba(212, 168, 93, 0.16) 100%
+        );
         clip-path: polygon(
-          calc(50% - 209px) 0%,
-          calc(50% - 207px) 0%,
-          calc(50% - 207px - 8vh) 100%,
-          calc(50% - 209px - 8vh) 100%
+          calc(42% - 1px) 0%,
+          calc(42% + 1px) 0%,
+          calc(34% + 1px) 100%,
+          calc(34% - 1px) 100%
         );
       }
     }
 
-    /* Ensure content sits cleanly above fixed split backdrop */
     header,
     main,
     footer {
@@ -170,7 +200,7 @@
       --bg-card: #111a2e;
       --bg-subtle: #16223a;
       --bg-pill-active: rgba(212, 168, 93, 0.16);
-      --text-primary: #f8fafc;
+      --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --border-hairline: #1e293b;
@@ -181,6 +211,21 @@
       --accent-hover-border: rgba(212, 168, 93, 0.45);
       --badge-bg: #1e293b;
       --badge-text: #cbd5e1;
+
+      --hl-gold-bg: rgba(212, 168, 93, 0.10);
+      --hl-gold-border: #d4a85d;
+      --hl-gold-badge-bg: rgba(212, 168, 93, 0.22);
+      --hl-gold-badge-text: #f0cf8f;
+
+      --hl-ice-bg: rgba(122, 162, 196, 0.09);
+      --hl-ice-border: #7aa2c4;
+      --hl-ice-badge-bg: rgba(122, 162, 196, 0.18);
+      --hl-ice-badge-text: #bdd6eb;
+
+      --hl-champ-bg: rgba(212, 168, 93, 0.06);
+      --hl-champ-border: #d4a85d;
+      --hl-champ-badge-border: rgba(212, 168, 93, 0.55);
+
       color: var(--text-primary);
     }
 
@@ -189,7 +234,7 @@
         --bg-card: #111a2e;
         --bg-subtle: #16223a;
         --bg-pill-active: rgba(212, 168, 93, 0.16);
-        --text-primary: #f8fafc;
+        --text-primary: #f1f5f9;
         --text-secondary: #cbd5e1;
         --text-muted: #94a3b8;
         --border-hairline: #1e293b;
@@ -198,7 +243,7 @@
       }
     }
 
-    /* Mobile (< 1024px) Split Mode: Crisp White Top Profile with Diagonal Bottom Cut -> Navy Main */
+    /* Mobile Split Mode */
     @media (max-width: 1023px) {
       html[data-theme="split"] #sidebarAside {
         background-color: #ffffff;
@@ -212,7 +257,7 @@
 
       html[data-theme="split"] #siteFooter {
         --bg-card: #111a2e;
-        --text-primary: #f8fafc;
+        --text-primary: #f1f5f9;
         --text-muted: #94a3b8;
         --border-hairline: #1e293b;
         --accent: #d4a85d;
@@ -223,7 +268,7 @@
     }
 
     /* ===========================
-       Navbar & Footer
+       Navbar (Seam-Free Diagonal Edge on Split Mode)
     =========================== */
     .prism-nav {
       background-color: var(--bg-nav);
@@ -237,84 +282,54 @@
       border-bottom-color: var(--border-hairline);
     }
 
-    .nav-split-bg {
-      display: none;
-    }
-
     @media (min-width: 1024px) {
       html[data-theme="split"] .prism-nav {
-        background: transparent;
+        background-color: transparent;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        border-bottom: 1px solid transparent;
+        border-bottom: none;
       }
 
-      html[data-theme="split"] .nav-split-bg {
-        display: block;
-        position: absolute;
-        inset: 0;
+      html[data-theme="split"] .prism-nav::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 64px;
         z-index: -1;
         pointer-events: none;
-      }
-
-      /* At y = 64px (h-16), 0.08 * 64px = 5.12px -> 208 + 5.12 = 213.12px */
-      .nav-split-white {
-        position: absolute;
-        inset: 0;
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.90);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        clip-path: polygon(
-          0% 0%,
-          calc(50% - 207.5px) 0%,
-          calc(50% - 212.62px) 100%,
-          0% 100%
-        );
+        clip-path: polygon(0% 0%, 42% 0%, calc(42% - 8vh * 0.08 * 0) 100%, 0% 100%);
+        /* Exact match to fixed 100vh layer slope: (42% - 34%) = 8% across 100vh */
+        clip-path: polygon(0% 0%, 42% 0%, calc(42% - 5.12px) 64px, 0% 64px);
       }
 
-      .nav-split-navy {
-        position: absolute;
-        inset: 0;
-        background: rgba(11, 17, 32, 0.92);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        clip-path: polygon(
-          calc(50% - 208px) 0%,
-          100% 0%,
-          100% 100%,
-          calc(50% - 213.12px) 100%
-        );
-      }
-
-      .nav-split-sheen {
-        position: absolute;
-        inset: 0;
-        background: rgba(212, 168, 93, 0.22);
-        clip-path: polygon(
-          calc(50% - 209px) 0%,
-          calc(50% - 207px) 0%,
-          calc(50% - 212.12px) 100%,
-          calc(50% - 214.12px) 100%
-        );
-      }
-
-      html[data-theme="split"] .prism-nav.scrolled::after {
+      html[data-theme="split"] .prism-nav::after {
         content: "";
-        position: absolute;
+        position: fixed;
+        top: 0;
         left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          #e2e8f0 0%,
-          #e2e8f0 calc(50% - 213.12px),
-          #1e293b calc(50% - 213.12px),
-          #1e293b 100%
-        );
+        width: 100vw;
+        height: 64px;
+        z-index: -1;
+        pointer-events: none;
+        background: rgba(11, 17, 32, 0.90);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        clip-path: polygon(42% 0%, 100% 0%, 100% 64px, calc(42% - 5.12px) 64px);
+      }
+
+      html[data-theme="split"] .prism-nav.scrolled {
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       }
     }
 
+    /* ===========================
+       Footer
+    =========================== */
     .prism-footer {
       background-color: var(--bg-footer);
       border-top: 1px solid var(--border-hairline);
@@ -325,26 +340,12 @@
       html[data-theme="split"] .prism-footer {
         background-color: transparent;
         border-top: none;
-        position: relative;
-      }
-
-      html[data-theme="split"] .prism-footer::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          #e2e8f0 0%,
-          #e2e8f0 calc(50% - 208px - 7.5vh),
-          #1e293b calc(50% - 208px - 7.5vh),
-          #1e293b 100%
-        );
       }
     }
 
+    /* ===========================
+       Interactive Controls & Cards
+    =========================== */
     .nav-tab {
       color: var(--text-muted);
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -387,6 +388,62 @@
       box-shadow: var(--card-shadow-hover);
     }
 
+    /* Featured Grant Card: 2024 Beijing NSF Qiyan Project */
+    .featured-grant-card {
+      background: linear-gradient(135deg, var(--hl-gold-bg) 0%, var(--bg-card) 75%);
+      border: 1px solid rgba(212, 168, 93, 0.48);
+      border-left: 3px solid var(--hl-gold-border);
+      box-shadow: 0 8px 28px -12px rgba(212, 168, 93, 0.22);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    .featured-grant-card:hover {
+      border-color: rgba(212, 168, 93, 0.72);
+      box-shadow: 0 12px 32px -10px rgba(212, 168, 93, 0.30);
+    }
+
+    /* Top 5 Signature Award Highlight Rows */
+    .award-row {
+      padding: 0.9rem 0.75rem;
+      border-left: 3px solid transparent;
+      border-radius: 0.5rem;
+      transition: background-color 0.18s ease;
+    }
+
+    .award-hl-gold {
+      background-color: var(--hl-gold-bg);
+      border-left-color: var(--hl-gold-border);
+      margin-bottom: 0.35rem;
+    }
+
+    .award-hl-ice {
+      background-color: var(--hl-ice-bg);
+      border-left-color: var(--hl-ice-border);
+      margin-bottom: 0.35rem;
+    }
+
+    .award-hl-champ {
+      background-color: var(--hl-champ-bg);
+      border-left-color: var(--hl-champ-border);
+      margin-bottom: 0.35rem;
+    }
+
+    .badge-gold {
+      background-color: var(--hl-gold-badge-bg);
+      color: var(--hl-gold-badge-text);
+    }
+
+    .badge-ice {
+      background-color: var(--hl-ice-badge-bg);
+      color: var(--hl-ice-badge-text);
+    }
+
+    .badge-champ {
+      background-color: var(--hl-champ-bg);
+      border: 1px solid var(--hl-champ-badge-border);
+      color: var(--accent);
+    }
+
     .prism-inset {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
@@ -423,6 +480,32 @@
       font-weight: 500;
     }
 
+    /* Personal Motto Epigraph */
+    .motto-box {
+      margin-top: 1.25rem;
+      padding: 0.65rem 0.9rem;
+      border-left: 2px solid var(--accent);
+      text-align: left;
+      font-family: 'Noto Serif SC', 'Lora', Georgia, serif;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      opacity: 0.92;
+      width: 100%;
+    }
+
+    html[lang="en"] .motto-box {
+      font-family: 'Lora', 'Noto Serif SC', Georgia, serif;
+      font-style: italic;
+      font-size: 0.81rem;
+      line-height: 1.65;
+    }
+
+    .motto-box .motto-break {
+      display: block;
+      margin-top: 0.25rem;
+    }
+
     .view-panel {
       animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -455,19 +538,12 @@
       box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
     }
 
-    /* Dropdown */
     .lang-menu {
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.16);
     }
 
-    html[data-theme="dark"] .lang-menu,
-    html[data-theme="split"] .lang-menu {
-      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Toast */
     #toast {
       background-color: #0f172a;
       color: #f8fafc;
@@ -475,7 +551,6 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    /* Print styling for CV */
     @media print {
       header, footer, .split-backdrop, .no-print, #langDropdownWrapper, #themeSegmentGroup {
         display: none !important;
@@ -493,7 +568,7 @@
         margin-bottom: 1.5rem !important;
         clip-path: none !important;
       }
-      .prism-card {
+      .prism-card, .featured-grant-card {
         border: 1px solid #cbd5e1 !important;
         box-shadow: none !important;
         background: #ffffff !important;
@@ -502,25 +577,17 @@
   </style>
 </head>
 <body>
-  <!-- Razor-Sharp Diagonal Split-Tone Backdrop (Active in Split Mode on Desktop) -->
+  <!-- Razor-Sharp Diagonal Split-Tone Backdrop -->
   <div class="split-backdrop" aria-hidden="true">
     <div class="split-navy-layer"></div>
     <div class="split-edge-sheen"></div>
   </div>
 
   <!-- ===========================
-       Top Sticky PRISM Navbar
+       Top Sticky Navbar
   =========================== -->
   <header id="topHeader" class="prism-nav sticky top-0 z-40">
-    <!-- Exact Diagonal Split Layer for Navbar (Split Mode Desktop) -->
-    <div class="nav-split-bg" aria-hidden="true">
-      <div class="nav-split-white"></div>
-      <div class="nav-split-navy"></div>
-      <div class="nav-split-sheen"></div>
-    </div>
-
     <div class="max-w-[1140px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Name (Left White Zone in Split Mode) -->
       <button
         type="button"
         onclick="switchView('about')"
@@ -530,9 +597,7 @@
         王智伟
       </button>
 
-      <!-- Right Zone (Midnight Navy Zone in Split Mode) -->
       <div id="navRightGroup" class="flex items-center gap-3 sm:gap-5">
-        <!-- Nav Tabs (Desktop) -->
         <nav class="hidden md:flex items-center gap-1 text-[14px]" id="desktopNav">
           <button type="button" data-view="about" class="nav-tab active px-3.5 py-1.5 rounded-lg cursor-pointer"></button>
           <button type="button" data-view="publications" class="nav-tab px-3.5 py-1.5 rounded-lg cursor-pointer"></button>
@@ -541,8 +606,8 @@
           <button type="button" data-view="cv" class="nav-tab px-3.5 py-1.5 rounded-lg cursor-pointer"></button>
         </nav>
 
-        <!-- Controls: Language Dropdown + 3-Way Theme Toggle -->
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Language Dropdown -->
           <div class="relative" id="langDropdownWrapper">
             <button
               type="button"
@@ -559,41 +624,24 @@
               </svg>
             </button>
 
-            <!-- Language Menu -->
             <div id="langMenu" class="lang-menu hidden absolute right-0 mt-2 w-52 rounded-xl py-1.5 z-50">
-              <button
-                type="button"
-                onclick="selectLanguage('zh')"
-                class="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
-              >
+              <button type="button" onclick="selectLanguage('zh')" class="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer">
                 <span class="font-medium text-[var(--text-primary)]">中文界面 (#zh)</span>
                 <span id="checkZh" class="text-[var(--accent)] font-semibold">✓</span>
               </button>
-              <button
-                type="button"
-                onclick="selectLanguage('en')"
-                class="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
-              >
+              <button type="button" onclick="selectLanguage('en')" class="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer">
                 <span class="font-medium text-[var(--text-primary)]">English View (#en)</span>
                 <span id="checkEn" class="text-[var(--accent)] font-semibold hidden">✓</span>
               </button>
               <div class="my-1 border-t border-[var(--border-hairline)]"></div>
-              <button
-                type="button"
-                onclick="copyLangUrl('zh')"
-                class="w-full px-3.5 py-2 text-left text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer flex items-center gap-2"
-              >
+              <button type="button" onclick="copyLangUrl('zh')" class="w-full px-3.5 py-2 text-left text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer flex items-center gap-2">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                   <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
                 </svg>
-                <span>复制中文主页链接 (#zh)</span>
+                <span>复制中文链接 (#zh)</span>
               </button>
-              <button
-                type="button"
-                onclick="copyLangUrl('en')"
-                class="w-full px-3.5 py-2 text-left text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer flex items-center gap-2"
-              >
+              <button type="button" onclick="copyLangUrl('en')" class="w-full px-3.5 py-2 text-left text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer flex items-center gap-2">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                   <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
@@ -603,7 +651,7 @@
             </div>
           </div>
 
-          <!-- 3-Way Theme Toggle: Split / Light / Dark -->
+          <!-- 3-Way Theme Switcher -->
           <div
             id="themeSegmentGroup"
             class="inline-flex items-center p-0.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[11.5px]"
@@ -618,7 +666,7 @@
       </div>
     </div>
 
-    <!-- Mobile Horizontal Tabs -->
+    <!-- Mobile Horizontal Nav -->
     <div class="md:hidden border-t border-[var(--border-hairline)] overflow-x-auto no-scrollbar">
       <div class="flex items-center gap-1.5 px-4 h-11 text-xs whitespace-nowrap" id="mobileNav">
         <button type="button" data-view="about" class="nav-tab active px-3 py-1 rounded-md cursor-pointer"></button>
@@ -631,144 +679,120 @@
   </header>
 
   <!-- ===========================
-       Main Two-Column Container (1140px, 280px + 88px gutter + 1fr)
+       Main Two-Column Layout
   =========================== -->
   <main class="flex-1 w-full max-w-[1140px] mx-auto px-5 sm:px-8 pt-0 lg:pt-14 pb-16 sm:pb-20">
     <div class="layout-grid flex flex-col lg:grid lg:grid-cols-[280px_1fr] lg:gap-[88px] gap-10 items-start">
 
-      <!-- LEFT STICKY SIDEBAR (280px, White Side in Split Mode) -->
+      <!-- LEFT STICKY SIDEBAR -->
       <aside id="sidebarAside" class="w-full lg:w-[280px] shrink-0 lg:sticky lg:top-24 flex flex-col items-center text-center">
-        <!-- Rounded Square Avatar: Place avatar.jpg in the same folder as index.html -->
-        <div class="avatar-frame flex items-center justify-center mb-5" title="Zhiwei Wang">
+        <!-- Avatar with Automatic Local Image + Fallback ZW Monogram -->
+        <div class="avatar-frame flex items-center justify-center mb-5">
           <img
             src="./avatar.jpg"
             alt="王智伟"
-            class="absolute inset-0 z-20 w-full h-full object-cover"
-            onerror="this.style.display='none'"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <!-- Subtle minimal waveform geometric accent (Fallback when avatar.jpg is not provided) -->
-          <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M-10 112 Q 25 78, 60 112 T 130 112 T 200 112" stroke="#d4a85d" stroke-width="1.2"/>
-            <path d="M-10 128 Q 30 94, 70 128 T 150 128 T 210 128" stroke="#94a3b8" stroke-width="0.9"/>
-            <path d="M-10 96 Q 20 62, 50 96 T 110 96 T 170 96 T 210 96" stroke="#d4a85d" stroke-width="0.7" stroke-dasharray="3 4"/>
-            <circle cx="90" cy="78" r="56" stroke="#d4a85d" stroke-width="0.6" opacity="0.5"/>
-            <circle cx="90" cy="78" r="72" stroke="#94a3b8" stroke-width="0.5" opacity="0.3"/>
-          </svg>
-          <span class="relative z-10 font-serif text-5xl font-semibold tracking-wider text-[#f8fafc] select-none">
-            ZW
-          </span>
-          <span class="absolute bottom-3.5 right-4 text-[10px] font-mono tracking-widest uppercase text-[#d4a85d]/80">
-            ISAC · BUAA
-          </span>
+          <div class="hidden absolute inset-0 items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-10 112 Q 25 78, 60 112 T 130 112 T 200 112" stroke="#d4a85d" stroke-width="1.2"/>
+              <path d="M-10 128 Q 30 94, 70 128 T 150 128 T 210 128" stroke="#94a3b8" stroke-width="0.9"/>
+              <path d="M-10 96 Q 20 62, 50 96 T 110 96 T 170 96 T 210 96" stroke="#d4a85d" stroke-width="0.7" stroke-dasharray="3 4"/>
+              <circle cx="90" cy="78" r="56" stroke="#d4a85d" stroke-width="0.6" opacity="0.5"/>
+            </svg>
+            <span class="relative z-10 font-serif text-5xl font-semibold tracking-wider text-[#f8fafc] select-none">ZW</span>
+            <span class="absolute bottom-3.5 right-4 text-[10px] font-mono tracking-widest uppercase text-[#d4a85d]/80">ISAC · BUAA</span>
+          </div>
         </div>
 
-        <!-- Name & Subtitle -->
         <h1 id="sidebarName" class="font-serif text-[28px] font-bold tracking-tight text-[var(--text-primary)] leading-tight">
           王智伟
         </h1>
         <p id="sidebarSubtitle" class="text-[13.5px] font-medium text-[var(--accent)] mt-1.5 leading-snug">
-          硕士研究生 · 信号处理 / ISAC / MiLAC
+          硕士研究生 · 信号处理与ISAC
         </p>
         <p id="sidebarAffiliation" class="text-[13.5px] text-[var(--text-muted)] mt-1">
           北京航空航天大学
         </p>
 
-        <!-- Minimalist Icon Row -->
-        <div class="flex items-center justify-center gap-4 mt-5 text-[var(--text-muted)]">
-          <a
-            href="mailto:wzw090812@163.com"
-            class="hover:text-[var(--accent)] transition-colors p-1"
-            title="wzw090812@163.com"
-            aria-label="Email"
-          >
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+        <!-- Clean Vertical Contact List (Email, Scholar, Location, Advisor — NO phone/GitHub) -->
+        <ul class="w-full mt-5 space-y-2.5 text-left text-[12.5px] text-[var(--text-secondary)]">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="M22 6l-10 7L2 6"></path>
             </svg>
-          </a>
-          <a
-            href="#scholar-placeholder"
-            onclick="event.preventDefault(); showToast(currentLang === 'zh' ? '请替换为你的 Google Scholar 链接' : 'Replace with your Scholar URL');"
-            class="hover:text-[var(--accent)] transition-colors p-1"
-            title="Replace with your Scholar URL"
-            aria-label="Google Scholar"
-          >
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <a href="mailto:wzw090812@163.com" class="hover:text-[var(--accent)] transition-colors break-all">wzw090812@163.com</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
               <path d="M12 14l6.16-3.42a12.08 12.08 0 01.66 6.48A11.95 11.95 0 0012 20.06a11.95 11.95 0 00-6.82-3 12.08 12.08 0 01.66-6.48L12 14z"></path>
             </svg>
-          </a>
-          <button
-            type="button"
-            onclick="showToast(currentLang === 'zh' ? '北京 · 北京航空航天大学' : 'Beijing · Beihang University')"
-            class="hover:text-[var(--accent)] transition-colors p-1 cursor-pointer"
-            id="locationBtn"
-            title="Beijing, China"
-            aria-label="Location"
-          >
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <a
+              id="sidebarScholarLink"
+              href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >谷歌学术 (Google Scholar)</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
-          </button>
-          <button
-            type="button"
-            onclick="copyText('18633611675', currentLang === 'zh' ? '已复制手机号：18633611675' : 'Copied phone: 18633611675')"
-            class="hover:text-[var(--accent)] transition-colors p-1 cursor-pointer"
-            title="18633611675"
-            aria-label="Copy phone number"
-          >
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path>
+            <span id="sidebarLocationText" class="leading-snug">北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
             </svg>
-          </button>
-        </div>
+            <span id="sidebarAdvisorText" class="leading-snug">导师：王景璟 教授</span>
+          </li>
+        </ul>
 
-        <!-- Research Interests Subtle Card Box -->
+        <!-- Research Interests Box -->
         <div class="prism-inset w-full mt-6 rounded-2xl p-5 text-left">
-          <h2 id="interestsTitle" class="text-[13px] font-semibold text-[var(--text-primary)] mb-3">
-            研究方向
-          </h2>
+          <h2 id="interestsTitle" class="text-[13px] font-semibold text-[var(--text-primary)] mb-3">研究方向</h2>
           <ul id="interestsList" class="space-y-1.5 text-[13px] text-[var(--text-secondary)] leading-relaxed"></ul>
         </div>
+
+        <!-- Personal Motto Epigraph -->
+        <blockquote class="motto-box" id="sidebarMotto">
+          祝你快乐，祝你获得你想要的世俗的成功，祝你自洽，祝你永远理想主义。
+          <span class="motto-break">祝你永远固执，破开所有质疑。</span>
+        </blockquote>
       </aside>
 
-      <!-- RIGHT MAIN CONTENT AREA (Midnight Navy Side in Split Mode) -->
+      <!-- RIGHT MAIN CONTENT AREA -->
       <div id="mainContentArea" class="flex-1 min-w-0 w-full">
 
-        <!-- VIEW 1: ABOUT (DEFAULT) -->
+        <!-- VIEW 1: ABOUT -->
         <section id="view-about" class="view-panel">
-          <h2 id="aboutHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)] mb-5">
-            关于我
-          </h2>
+          <h2 id="aboutHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)] mb-5">关于我</h2>
           <div id="aboutBody" class="space-y-4 text-[15.5px] leading-[1.8] text-[var(--text-secondary)]"></div>
 
-          <!-- Selected Publications Preview -->
+          <!-- Compact Metrics Strip -->
+          <div id="metricsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8"></div>
+
+          <!-- Selected Publications -->
           <div class="mt-12">
             <div class="flex items-baseline justify-between gap-4 mb-5">
-              <h3 id="selectedPubHeading" class="font-serif text-[26px] font-semibold tracking-tight text-[var(--text-primary)]">
-                代表性论文
-              </h3>
-              <button
-                type="button"
-                onclick="switchView('publications')"
-                id="viewAllPubsBtn"
-                class="prism-link text-[13.5px] font-medium cursor-pointer whitespace-nowrap"
-              >
-                查看全部 →
-              </button>
+              <h3 id="selectedPubHeading" class="font-serif text-[26px] font-semibold tracking-tight text-[var(--text-primary)]">代表性论文</h3>
+              <button type="button" onclick="switchView('publications')" id="viewAllPubsBtn" class="prism-link text-[13.5px] font-medium cursor-pointer whitespace-nowrap">查看全部 →</button>
             </div>
             <div id="selectedPubList" class="space-y-4"></div>
           </div>
         </section>
 
-        <!-- VIEW 2: PUBLICATIONS (ALL 5) -->
+        <!-- VIEW 2: PUBLICATIONS -->
         <section id="view-publications" class="view-panel hidden">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <h2 id="pubsHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">
-                论文发表
-              </h2>
+              <h2 id="pubsHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">论文发表</h2>
               <p id="pubsSubtitle" class="text-[13.5px] text-[var(--text-muted)] mt-1"></p>
             </div>
             <div class="relative w-full sm:w-60">
@@ -783,40 +807,33 @@
               />
             </div>
           </div>
-
           <div id="pubFilters" class="flex flex-wrap gap-2 mb-6"></div>
           <div id="allPubList" class="space-y-4"></div>
           <p id="pubEmptyState" class="hidden text-center py-12 text-sm text-[var(--text-muted)]"></p>
         </section>
 
-        <!-- VIEW 3: AWARDS (ALL 20) -->
+        <!-- VIEW 3: AWARDS (WITH SPECIAL HIGHLIGHT STYLING) -->
         <section id="view-awards" class="view-panel hidden">
-          <h2 id="awardsHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">
-            荣誉奖励
-          </h2>
+          <h2 id="awardsHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">荣誉奖励</h2>
           <p id="awardsSubtitle" class="text-[13.5px] text-[var(--text-muted)] mt-1 mb-6"></p>
           <div id="awardFilters" class="flex flex-wrap gap-2 mb-6"></div>
-          <div class="prism-card rounded-2xl px-5 sm:px-6 py-2">
-            <ul id="awardsList" class="divide-y divide-[var(--border-hairline)]"></ul>
+          <div class="prism-card rounded-2xl px-4 sm:px-6 py-4">
+            <ul id="awardsList" class="space-y-0.5"></ul>
           </div>
         </section>
 
-        <!-- VIEW 4: PROJECTS & COMPETITIONS (ALL 9) -->
+        <!-- VIEW 4: PROJECTS & COMPETITIONS (FEATURED GRANT CARD) -->
         <section id="view-projects" class="view-panel hidden">
-          <h2 id="projectsHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">
-            科研项目与学科竞赛
-          </h2>
+          <h2 id="projectsHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">科研项目与学科竞赛</h2>
           <p id="projectsSubtitle" class="text-[13.5px] text-[var(--text-muted)] mt-1 mb-6"></p>
           <div id="projectsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- VIEW 5: CV SUMMARY -->
+        <!-- VIEW 5: CV -->
         <section id="view-cv" class="view-panel hidden">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h2 id="cvHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">
-                个人简历
-              </h2>
+              <h2 id="cvHeading" class="font-serif text-[32px] font-semibold tracking-tight text-[var(--text-primary)]">个人简历</h2>
               <p id="cvSubtitle" class="text-[13.5px] text-[var(--text-muted)] mt-1"></p>
             </div>
             <button
@@ -837,24 +854,20 @@
     </div>
   </main>
 
-  <!-- Full-Width Architectural Footer Band -->
+  <!-- Full-Width Architectural Footer -->
   <footer id="siteFooter" class="prism-footer w-full mt-auto">
     <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-10 flex flex-col lg:grid lg:grid-cols-[280px_1fr] lg:gap-[88px] items-start lg:items-center gap-6">
-      <!-- Left Identity & Meta (White Side in Split Mode) -->
       <div id="footerLeft" class="space-y-1">
         <div class="flex items-center gap-2.5">
           <span id="footerName" class="font-serif text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">王智伟</span>
           <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">2026-12</span>
         </div>
-        <p id="footerAffiliation" class="text-[13px] text-[var(--text-muted)]">
-          北京航空航天大学 · 网络空间安全学院
-        </p>
+        <p id="footerAffiliation" class="text-[13px] text-[var(--text-muted)]">北京航空航天大学 · 网络空间安全学院</p>
         <p class="text-[11.5px] text-[var(--text-muted)]/80 pt-0.5">
           © 2026 <span id="footerCopyName">王智伟</span> · Inspired by <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer" class="prism-link">PRISM</a>
         </p>
       </div>
 
-      <!-- Right Quick Minimal Links (Midnight Navy Side in Split Mode) -->
       <div id="footerRight" class="flex flex-wrap items-center lg:justify-end gap-x-5 gap-y-2.5 text-[13px] text-[var(--text-muted)]">
         <div class="inline-flex items-center gap-2">
           <button type="button" onclick="selectLanguage('zh')" class="hover:text-[var(--accent)] transition-colors cursor-pointer">#zh 中文版</button>
@@ -862,19 +875,13 @@
           <button type="button" onclick="selectLanguage('en')" class="hover:text-[var(--accent)] transition-colors cursor-pointer">#en English</button>
         </div>
         <a href="mailto:wzw090812@163.com" class="hover:text-[var(--accent)] transition-colors">Email</a>
-        <a
-          href="#scholar-placeholder"
-          onclick="event.preventDefault(); showToast(currentLang === 'zh' ? '请替换为你的 Google Scholar 链接' : 'Replace with your Scholar URL');"
-          class="hover:text-[var(--accent)] transition-colors"
-        >Google Scholar</a>
+        <a id="footerScholarLink" href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">Google Scholar</a>
         <button
           type="button"
           onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
           id="backToTopBtn"
           class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-        >
-          ↑ 顶部
-        </button>
+        >↑ 顶部</button>
       </div>
     </div>
   </footer>
@@ -884,12 +891,7 @@
     <div class="rounded-2xl w-full max-w-xl p-6 shadow-2xl bg-[#111a2e] border border-[#1e293b] text-[#f8fafc]">
       <div class="flex items-center justify-between mb-3">
         <h3 id="bibtexModalTitle" class="font-serif text-lg font-semibold text-[#f8fafc]">BibTeX</h3>
-        <button
-          type="button"
-          onclick="closeBibtexModal()"
-          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-          aria-label="Close"
-        >
+        <button type="button" onclick="closeBibtexModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Close">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M18 6L6 18M6 6l12 12"></path>
           </svg>
@@ -897,68 +899,52 @@
       </div>
       <pre id="bibtexCode" class="font-mono text-xs leading-relaxed p-4 rounded-xl bg-[#080d1a] text-slate-100 overflow-x-auto border border-slate-800"></pre>
       <div class="mt-4 flex justify-end">
-        <button
-          type="button"
-          onclick="copyBibtex()"
-          id="copyBibtexBtn"
-          class="px-4 py-2 rounded-lg text-xs font-medium bg-[#d4a85d] text-[#0b1120] hover:opacity-90 transition-opacity cursor-pointer"
-        >
-          复制 BibTeX
-        </button>
+        <button type="button" onclick="copyBibtex()" id="copyBibtexBtn" class="px-4 py-2 rounded-lg text-xs font-medium bg-[#d4a85d] text-[#0b1120] hover:opacity-90 transition-opacity cursor-pointer">复制 BibTeX</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-xs font-medium shadow-lg pointer-events-none opacity-0 translate-y-2 z-50"></div>
 
   <script>
     // ===========================
-    // Bilingual UI & Content Data
+    // Bilingual Data Definitions
     // ===========================
     const UI = {
       zh: {
         pageTitle: '王智伟 · 个人学术主页',
         brand: '王智伟',
         name: '王智伟',
-        subtitle: '硕士研究生 · 信号处理 / ISAC / MiLAC',
-        affiliation: '北京航空航天大学 · 网络空间安全学院',
+        subtitle: '硕士研究生 · 信号处理与ISAC',
+        affiliation: '北京航空航天大学',
+        scholarText: '谷歌学术 (Google Scholar)',
+        scholarUrl: 'https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN',
+        locationText: '北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）',
+        advisorText: '导师：王景璟 教授',
         interestsTitle: '研究方向',
-        interests: [
-          '信号处理 (Signal Processing)',
-          '通感一体化 (ISAC)',
-          '微波线性模拟计算机 (MiLAC)',
-        ],
-        nav: {
-          about: '关于',
-          publications: '论文',
-          awards: '荣誉',
-          projects: '科研竞赛',
-          cv: '简历',
-        },
-        themeLabels: {
-          split: '拼接',
-          light: '浅色',
-          dark: '深色',
-        },
+        interests: ['信号处理', '通感一体化 (ISAC)', '微波线性模拟计算机 (MiLAC)'],
+        mottoHtml: '祝你快乐，祝你获得你想要的世俗的成功，祝你自洽，祝你永远理想主义。<span class="motto-break">祝你永远固执，破开所有质疑。</span>',
+        nav: { about: '关于', publications: '论文', awards: '荣誉', projects: '科研竞赛', cv: '简历' },
+        themeLabels: { split: '拼接', light: '浅色', dark: '深色' },
         aboutHeading: '关于我',
         aboutHtml: `
           <p>
-            我是<strong>北京航空航天大学网络空间安全学院</strong>硕士二年级研究生（2025.09 至今，专业排名 <strong class="text-[var(--text-primary)]">1/135</strong>），本科亦毕业于北京航空航天大学网络空间安全学院（2021.09–2025.06）。
+            我是<span class="text-[var(--text-primary)] font-medium">北京航空航天大学网络空间安全学院</span>的硕士研究生（2025.09–至今），师从<span class="text-[var(--accent)] font-medium">王景璟 教授</span>。我的主要研究方向为<span class="text-[var(--text-primary)] font-medium">信号处理</span>、<span class="text-[var(--text-primary)] font-medium">通感一体化（ISAC）</span>以及<span class="text-[var(--text-primary)] font-medium">微波线性模拟计算机（MiLAC）</span>。
           </p>
           <p>
-            我的研究聚焦于 <strong class="text-[var(--text-primary)]">信号处理</strong>、<strong class="text-[var(--text-primary)]">通感一体化（ISAC）</strong> 与 <strong class="text-[var(--text-primary)]">微波线性模拟计算机（MiLAC）</strong>。
+            在此之前，我于 2021.09–2025.06 在北京航空航天大学网络空间安全学院获得工学学士学位。研究生阶段专业排名 <span class="text-[var(--text-primary)] font-medium">1 / 135</span>，目前以第一作者身份发表论文 <span class="text-[var(--text-primary)] font-medium">3 篇</span>（含导师一作学生一作）、合作论文 <span class="text-[var(--text-primary)] font-medium">2 篇</span>，受理发明专利 <span class="text-[var(--text-primary)] font-medium">3 项</span>。
           </p>
           <p>
-            目前，我以第一作者身份已发表学术论文 3 篇、合作发表论文 2 篇（详见 <button type="button" onclick="switchView('publications')" class="prism-link cursor-pointer">论文发表</button>），受理发明专利 2 项，累计获得包括国家奖学金、首都前沿学术成果、北京市优秀毕业生在内的 <button type="button" onclick="switchView('awards')" class="prism-link cursor-pointer">荣誉奖励 20 项</button>，主持并参与 <button type="button" onclick="switchView('projects')" class="prism-link cursor-pointer">科研项目与学科竞赛 9 项</button>。欢迎通过 <a href="mailto:wzw090812@163.com" class="prism-link">电子邮件</a> 与我交流学术与合作。
+            我累计获得国家奖学金、首都前沿学术成果、北京市优秀毕业生等荣誉奖励 <span class="text-[var(--text-primary)] font-medium">20 项</span>，并主持 2024 年度北京市自然科学基金本科生“启研”计划项目。欢迎查看我的<button type="button" onclick="switchView('publications')" class="prism-link cursor-pointer">论文发表</button>、<button type="button" onclick="switchView('awards')" class="prism-link cursor-pointer">荣誉奖励</button>或通过 <a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a> 与我交流。
           </p>
         `,
         selectedPubHeading: '代表性论文',
         viewAll: '查看全部 →',
         pubsHeading: '论文发表',
-        pubsSubtitle: '第一作者 3 篇 · 合作论文 2 篇 · 受理发明专利 2 项',
+        pubsSubtitle: '第一作者 3 篇 · 合作论文 2 篇 · 受理发明专利 3 项',
         searchPlaceholder: '搜索标题、作者或期刊…',
-        pubEmpty: '未找到匹配的论文，请尝试其他关键词。',
+        pubEmpty: '没有找到匹配的论文。',
         citedLabel: '引用',
         expandContrib: '展开主要贡献',
         collapseContrib: '收起主要贡献',
@@ -966,201 +952,150 @@
           { key: 'all', label: '全部 (5)' },
           { key: 'first', label: '第一作者 (3)' },
           { key: 'co', label: '合作论文 (2)' },
-          { key: 'en', label: '英文期刊 / 会议 (3)' },
-          { key: 'zh', label: '中文期刊 (2)' },
+          { key: 'en', label: '英文 (3)' },
+          { key: 'zh', label: '中文 (2)' },
         ],
         awardsHeading: '荣誉奖励',
-        awardsSubtitle: '累计获得国家级、省部级、校级及院级荣誉奖励 20 项',
+        awardsSubtitle: '累计获得荣誉奖励 20 项（已特别标注国家级、省部级及全学院唯一奖项）',
         awardFilters: [
           { key: 'all', label: '全部 (20)' },
-          { key: 'national', label: '国家级 (1)' },
-          { key: 'provincial', label: '省部级 (2)' },
-          { key: 'university', label: '校级 (16)' },
-          { key: 'department', label: '院级 (1)' },
-        ],
-        projectsHeading: '科研项目与学科竞赛',
-        projectsSubtitle: '主持北京市自然科学基金本科生“启研”计划，并获多项国家级 / 省部级学科竞赛奖项',
-        cvHeading: '个人简历',
-        cvSubtitle: '王智伟 · 北京航空航天大学 网络空间安全学院',
-        printBtn: '打印 / 导出 PDF',
-        copyBibtex: '复制 BibTeX',
-        copiedBibtex: '已复制 BibTeX 到剪贴板',
-        cvHtml: `
-          <div class="prism-card rounded-2xl p-6 space-y-4">
-            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">教育背景</h3>
-            <div class="space-y-3.5 text-[14px]">
-              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <div>
-                  <div class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院</div>
-                  <div class="text-[var(--text-muted)] text-[13px]">硕士研究生 · 研究方向：信号处理、通感一体化 (ISAC)、微波线性模拟计算机 (MiLAC) · 专业排名 1/135</div>
-                </div>
-                <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2025.09 – 至今</span>
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)] mb-4">学术概况</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--accent)]">1/135</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">专业排名</div>
               </div>
-              <div class="border-t border-[var(--border-hairline)] pt-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <div>
-                  <div class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院</div>
-                  <div class="text-[var(--text-muted)] text-[13px]">工学学士 · 北京市优秀毕业生 · 本科生优秀毕业设计</div>
-                </div>
-                <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2021.09 – 2025.06</span>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">5</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">发表论文 (一作 3)</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">20</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">荣誉奖励</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">3</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">受理发明专利</div>
               </div>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--accent)]">1/135</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">硕士专业排名</div>
+            <p class="text-[13px] text-[var(--text-secondary)]">导师：王景璟 教授 · 专业排名：1/135 · 研究方向：信号处理、通感一体化 (ISAC)、微波线性模拟计算机 (MiLAC)</p>
+            <div class="border-t border-[var(--border-hairline)] pt-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
+              <span class="font-medium text-[var(--text-primary)]">北京航空航天大学 · 网络空间安全学院（本科）</span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">2021.09 – 2025.06</span>
             </div>
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">5 篇</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">一作 3 篇 · 合作 2 篇</div>
-            </div>
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">2 项</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">受理发明专利</div>
-            </div>
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">20 + 9</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">荣誉奖励 · 科研竞赛</div>
-            </div>
+            <p class="text-[13px] text-[var(--text-secondary)]">北京市优秀毕业生 · 本科生优秀毕业设计</p>
           </div>
-
-          <div class="prism-card rounded-2xl p-6 space-y-3 text-[13.5px]">
+          <div class="prism-card rounded-2xl p-6 space-y-2.5">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">科研成果概览</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
+              <li>发表学术论文 <strong>5 篇</strong>（IEEE JSTSP 中科院一区 TOP、电子学报 CCF-T1、通信学报 CCF-T1 期刊优文推荐等），受理发明专利 <strong>2 项</strong>。</li>
+              <li>主持 2024 年度北京市自然科学基金本科生“启研”计划项目（已结项）。</li>
+              <li>代表性荣誉：国家奖学金、首都前沿学术成果、北京市优秀毕业生、燕宝奖学金（全学院唯一）、海信奖学金（全学院唯一）。</li>
+            </ul>
+          </div>
+          <div class="prism-card rounded-2xl p-6 space-y-2">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">联系方式</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[var(--text-secondary)]">
-              <div><span class="text-[var(--text-muted)]">电子邮箱：</span><a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a></div>
-              <div><span class="text-[var(--text-muted)]">联系电话：</span>18633611675</div>
-              <div><span class="text-[var(--text-muted)]">所在单位：</span>北京航空航天大学 网络空间安全学院</div>
-              <div><span class="text-[var(--text-muted)]">双语主页：</span>#zh / #en</div>
-            </div>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">电子邮箱：<a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a></p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">谷歌学术：<a href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer" class="prism-link">Google Scholar 主页</a></p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">地址：北京 · 北京航空航天大学 · 网络空间安全学院（第一馆）</p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">导师：王景璟 教授</p>
           </div>
         `,
       },
-
       en: {
         pageTitle: 'Zhiwei Wang · Academic Homepage',
         brand: 'Zhiwei Wang',
         name: 'Zhiwei Wang',
-        subtitle: 'M.S. Student · Signal Processing / ISAC / MiLACs',
+        subtitle: 'M.S. Student · Signal Processing & ISAC',
         affiliation: 'Beihang University',
+        scholarText: 'Google Scholar',
+        scholarUrl: 'https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=en',
+        locationText: 'First Hall, School of Cyber Science & Tech, Beihang University, Beijing',
+        advisorText: 'Advisor: Prof. Jingjing Wang',
         interestsTitle: 'Research Interests',
-        interests: [
-          'Signal Processing',
-          'Integrated Sensing and Communication (ISAC)',
-          'Microwave Linear Analog Computers (MiLACs)',
-        ],
-        nav: {
-          about: 'About',
-          publications: 'Publications',
-          awards: 'Awards',
-          projects: 'Projects',
-          cv: 'CV',
-        },
-        themeLabels: {
-          split: 'Split',
-          light: 'Light',
-          dark: 'Dark',
-        },
+        interests: ['Signal Processing', 'Integrated Sensing and Communication (ISAC)', 'Microwave Linear Analog Computers (MiLACs)'],
+        mottoHtml: 'May you be happy, achieve the worldly success you seek, stay at peace with yourself, and remain forever idealistic.<span class="motto-break">May you stay stubborn enough to break through every doubt.</span>',
+        nav: { about: 'About', publications: 'Publications', awards: 'Awards', projects: 'Projects', cv: 'CV' },
+        themeLabels: { split: 'Split', light: 'Light', dark: 'Dark' },
         aboutHeading: 'About',
         aboutHtml: `
           <p>
-            I am a second-year M.S. student at the <strong>School of Cyber Science and Technology, Beihang University</strong> (Sept. 2025 – Present, ranked <strong class="text-[var(--text-primary)]">1/135</strong>), where I also received my B.Eng. degree (Sept. 2021 – June 2025).
+            I am an M.S. student at the <span class="text-[var(--text-primary)] font-medium">School of Cyber Science and Technology, Beihang University</span> (2025.09–Present), advised by <span class="text-[var(--accent)] font-medium">Prof. Jingjing Wang</span>. My research focuses on <span class="text-[var(--text-primary)] font-medium">Signal Processing</span>, <span class="text-[var(--text-primary)] font-medium">Integrated Sensing and Communication (ISAC)</span>, and <span class="text-[var(--text-primary)] font-medium">Microwave Linear Analog Computers (MiLACs)</span>.
           </p>
           <p>
-            My research focuses on <strong class="text-[var(--text-primary)]">Signal Processing</strong>, <strong class="text-[var(--text-primary)]">Integrated Sensing and Communication (ISAC)</strong>, and <strong class="text-[var(--text-primary)]">Microwave Linear Analog Computers (MiLACs)</strong>.
+            Previously, I received my B.Eng. degree from the same school (2021.09–2025.06). I currently rank <span class="text-[var(--text-primary)] font-medium">1 / 135</span> in my graduate cohort, with <span class="text-[var(--text-primary)] font-medium">3 first-author papers</span>, <span class="text-[var(--text-primary)] font-medium">2 co-authored papers</span>, and <span class="text-[var(--text-primary)] font-medium">3 pending invention patents</span>.
           </p>
           <p>
-            I have published 3 first-author papers and 2 co-authored papers (see <button type="button" onclick="switchView('publications')" class="prism-link cursor-pointer">Publications</button>), filed 2 invention patents, received <button type="button" onclick="switchView('awards')" class="prism-link cursor-pointer">20 honors and awards</button> including the National Scholarship and Beijing Outstanding Graduate, and participated in <button type="button" onclick="switchView('projects')" class="prism-link cursor-pointer">9 research projects and competitions</button>. Feel free to reach out via <a href="mailto:wzw090812@163.com" class="prism-link">email</a> for collaboration or discussion.
+            I have received <span class="text-[var(--text-primary)] font-medium">20 honors and awards</span>, including the National Scholarship and Beijing Outstanding Graduate, and served as PI of a 2024 Beijing Natural Science Foundation Undergraduate “Qiyan” Project. Feel free to explore my <button type="button" onclick="switchView('publications')" class="prism-link cursor-pointer">publications</button> and <button type="button" onclick="switchView('awards')" class="prism-link cursor-pointer">awards</button>, or reach out via <a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a>.
           </p>
         `,
         selectedPubHeading: 'Selected Publications',
         viewAll: 'View All →',
         pubsHeading: 'Publications',
-        pubsSubtitle: '3 First-Author Papers · 2 Co-Authored Papers · 2 Filed Invention Patents',
+        pubsSubtitle: '3 First-Author · 2 Co-Authored · 3 Pending Invention Patents',
         searchPlaceholder: 'Search title, author, or venue…',
         pubEmpty: 'No matching publications found.',
         citedLabel: 'Cited',
-        expandContrib: 'Show Contribution',
-        collapseContrib: 'Hide Contribution',
+        expandContrib: 'Show Key Contributions',
+        collapseContrib: 'Hide Key Contributions',
         pubFilters: [
           { key: 'all', label: 'All (5)' },
           { key: 'first', label: 'First Author (3)' },
-          { key: 'co', label: 'Co-Authored (2)' },
+          { key: 'co', label: 'Co-Author (2)' },
           { key: 'en', label: 'English (3)' },
           { key: 'zh', label: 'Chinese (2)' },
         ],
-        awardsHeading: 'Honors & Awards',
-        awardsSubtitle: '20 honors and scholarships across National, Provincial, University, and School levels',
+        awardsHeading: 'Awards & Honors',
+        awardsSubtitle: '20 honors in total, with top 5 signature awards distinctly highlighted',
         awardFilters: [
           { key: 'all', label: 'All (20)' },
-          { key: 'national', label: 'National (1)' },
-          { key: 'provincial', label: 'Provincial (2)' },
-          { key: 'university', label: 'University (16)' },
-          { key: 'department', label: 'School (1)' },
-        ],
-        projectsHeading: 'Projects & Competitions',
-        projectsSubtitle: 'Principal Investigator of Beijing Natural Science Foundation Undergraduate Program and national competition awardee',
-        cvHeading: 'Curriculum Vitae',
-        cvSubtitle: 'Zhiwei Wang · School of Cyber Science and Technology, Beihang University',
-        printBtn: 'Print / Save PDF',
-        copyBibtex: 'Copy BibTeX',
-        copiedBibtex: 'BibTeX copied to clipboard',
-        cvHtml: `
-          <div class="prism-card rounded-2xl p-6 space-y-4">
-            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Education</h3>
-            <div class="space-y-3.5 text-[14px]">
-              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <div>
-                  <div class="font-medium text-[var(--text-primary)]">Beihang University · School of Cyber Science and Technology</div>
-                  <div class="text-[var(--text-muted)] text-[13px]">M.S. Student · Signal Processing, ISAC, MiLACs · Rank 1/135</div>
-                </div>
-                <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2025.09 – Present</span>
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)] mb-4">Academic Highlights</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--accent)]">1/135</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Program Rank</div>
               </div>
-              <div class="border-t border-[var(--border-hairline)] pt-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <div>
-                  <div class="font-medium text-[var(--text-primary)]">Beihang University · School of Cyber Science and Technology</div>
-                  <div class="text-[var(--text-muted)] text-[13px]">B.Eng. · Beijing Outstanding Graduate · Outstanding Undergraduate Thesis</div>
-                </div>
-                <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">2021.09 – 2025.06</span>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">5</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Papers (3 First-Author)</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">20</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Honors & Awards</div>
+              </div>
+              <div class="prism-inset rounded-xl p-3">
+                <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">3</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">Pending Patents</div>
               </div>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--accent)]">1/135</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">M.S. Major Rank</div>
+            <p class="text-[13px] text-[var(--text-secondary)]">Advisor: Prof. Jingjing Wang · Rank: 1/135 · Focus: Signal Processing, ISAC, MiLACs</p>
+            <div class="border-t border-[var(--border-hairline)] pt-3 flex flex-col sm:flex-row sm:justify-between gap-1 text-[14px]">
+              <span class="font-medium text-[var(--text-primary)]">Beihang University · School of Cyber Science and Technology (B.S.)</span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">2021.09 – 2025.06</span>
             </div>
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">5</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">3 First · 2 Co-Authored</div>
-            </div>
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">2</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">Filed Patents</div>
-            </div>
-            <div class="prism-card rounded-xl p-4">
-              <div class="font-serif text-2xl font-bold text-[var(--text-primary)]">20 + 9</div>
-              <div class="text-xs text-[var(--text-muted)] mt-1">Awards · Projects</div>
-            </div>
+            <p class="text-[13px] text-[var(--text-secondary)]">Beijing Outstanding Graduate · Excellent Undergraduate Thesis</p>
           </div>
-
-          <div class="prism-card rounded-2xl p-6 space-y-3 text-[13.5px]">
+          <div class="prism-card rounded-2xl p-6 space-y-2.5">
+            <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Research Summary</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
+              <li>Published <strong>5 papers</strong> (incl. IEEE JSTSP, Acta Electronica Sinica, Journal on Communications) and filed <strong>2 invention patents</strong>.</li>
+              <li>Principal Investigator of the 2024 Beijing Natural Science Foundation Undergraduate “Qiyan” Project (Completed).</li>
+              <li>Selected Honors: National Scholarship, Capital Frontier Academic Achievement, Beijing Outstanding Graduate, Yanbao &amp; Hisense Fellowships (Sole in School).</li>
+            </ul>
+          </div>
+          <div class="prism-card rounded-2xl p-6 space-y-2">
             <h3 class="font-serif text-lg font-semibold text-[var(--text-primary)]">Contact</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[var(--text-secondary)]">
-              <div><span class="text-[var(--text-muted)]">Email: </span><a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a></div>
-              <div><span class="text-[var(--text-muted)]">Phone: </span>+86 186-3361-1675</div>
-              <div><span class="text-[var(--text-muted)]">Affiliation: </span>Beihang University, Beijing, China</div>
-              <div><span class="text-[var(--text-muted)]">Bilingual Views: </span>#zh / #en</div>
-            </div>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">Email: <a href="mailto:wzw090812@163.com" class="prism-link">wzw090812@163.com</a></p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">Scholar: <a href="https://scholar.google.com/citations?user=-kF1hHQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="prism-link">Google Scholar Profile</a></p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">Location: First Hall, School of Cyber Science &amp; Tech, Beihang University, Beijing</p>
+            <p class="text-[13.5px] text-[var(--text-secondary)]">Advisor: Prof. Jingjing Wang</p>
           </div>
         `,
       },
     };
 
-    // ===========================
-    // Publications (All 5 Papers)
-    // ===========================
     const PUBLICATIONS = [
       {
         id: 'jstsp2026',
@@ -1173,8 +1108,8 @@
           en: 'Joint Design of Transmit Beamforming and Receive Filters for MIMO ISAC Systems Under Low-Altitude Dynamic Scenarios',
         },
         authors: {
-          zh: '<strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, J. Wang, G. Wu, P. Ren, Z. Wang, and J. Qian',
-          en: '<strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, J. Wang, G. Wu, P. Ren, Z. Wang, and J. Qian',
+          zh: '<strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, J. Wang, G. Wu, P. Ren, Z. Wang, J. Qian',
+          en: '<strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, J. Wang, G. Wu, P. Ren, Z. Wang, J. Qian',
         },
         venue: {
           zh: 'IEEE Journal of Selected Topics in Signal Processing, vol. 20, no. 4, pp. 501–514, May 2026',
@@ -1182,29 +1117,20 @@
         },
         badges: {
           zh: ['JCR Q1', '中科院一区 TOP', '第一作者'],
-          en: ['JCR Q1', 'CAS Q1 TOP', 'First Author'],
+          en: ['JCR Q1', 'CAS Tier 1 TOP', 'First Author'],
         },
         summary: {
-          zh: '针对低空动态场景下的 MIMO-ISAC 系统，提出联合发射波束成形与接收滤波器的交替优化框架。',
-          en: 'Proposes a joint transmit beamforming and receive filter optimization framework for MIMO-ISAC systems in 3D dynamic low-altitude UAV scenarios.',
+          zh: '针对低空动态场景下的 MIMO-ISAC 系统，提出联合发射波束成形与接收滤波器交替优化框架。',
+          en: 'Joint transmit beamforming and receive filter alternating optimization framework for MIMO-ISAC in low-altitude dynamic scenarios.',
         },
         contribution: {
-          zh: '本文针对 MIMO-ISAC 系统提出了一种联合发射波束成形与接收滤波器优化框架，首次推导了二维克拉美罗界形式，并将无人机目标从二维静态模型推广至三维动态模型。为了满足感知精度和通信质量要求，本文构建了一个交替优化架构，利用闭式 MVDR 解更新接收滤波器，并创新性地采用高效的 ADPM 算法求解高度非凸的发射波束成形难题。',
-          en: 'Proposes a joint transmit beamforming and receive filter framework for MIMO-ISAC systems, deriving a 2D Cramér–Rao bound and generalizing UAV targets from 2D static to 3D dynamic models. An alternating optimization scheme updates the receive filter via closed-form MVDR and solves the non-convex transmit beamforming subproblem via an efficient ADPM algorithm.',
+          zh: '首次推导了二维克拉美罗界（CRB）形式，并将无人机目标从二维静态推广至三维动态模型。利用闭式 MVDR 解更新接收滤波器，并采用高效的 ADPM 算法求解高度非凸的发射波束成形难题。',
+          en: 'First derives a 2D CRB formulation and generalizes UAV targets from 2D static to 3D dynamic models. Updates receive filters via closed-form MVDR and solves non-convex transmit beamforming via ADPM.',
         },
-        bibtex: `@article{wang2026joint,
-  author  = {Wang, Zhiwei and Wang, Jingjing and Wu, Guang and Ren, Peng and Wang, Z. and Qian, J.},
-  title   = {Joint Design of Transmit Beamforming and Receive Filters for MIMO ISAC Systems Under Low-Altitude Dynamic Scenarios},
-  journal = {IEEE Journal of Selected Topics in Signal Processing},
-  volume  = {20},
-  number  = {4},
-  pages   = {501--514},
-  month   = {May},
-  year    = {2026}
-}`,
+        bibtex: `@article{wang2026joint,\n  author  = {Wang, Zhiwei and Wang, Jingjing and Wu, Guang and Ren, P. and Wang, Z. and Qian, J.},\n  title   = {Joint Design of Transmit Beamforming and Receive Filters for MIMO ISAC Systems Under Low-Altitude Dynamic Scenarios},\n  journal = {IEEE Journal of Selected Topics in Signal Processing},\n  volume  = {20},\n  number  = {4},\n  pages   = {501--514},\n  year    = {2026},\n  month   = {May}\n}`,
       },
       {
-        id: 'acta2026',
+        id: 'aes2026',
         selected: true,
         role: 'first',
         lang: 'zh',
@@ -1214,37 +1140,29 @@
           en: 'ADPM-Based Secure Beamforming Design Method for Low-Altitude Integrated Sensing and Communication',
         },
         authors: {
-          zh: '<strong class="text-[var(--accent)] font-semibold">王智伟</strong>, 王景璟, 司智淳, 陈健瑞, 吴广, 姜春晓',
-          en: '<strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, J. Wang, Z. Si, J. Chen, G. Wu, and C. Jiang',
+          zh: '<strong class="text-[var(--accent)] font-medium">王智伟</strong>, 王景璟, 司智淳, 陈健瑞, 吴广, 姜春晓',
+          en: '<strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, J. Wang, Z. Si, J. Chen, G. Wu, C. Jiang',
         },
         venue: {
           zh: '电子学报, 2026, 54(06): 2637–2648',
-          en: 'Acta Electronica Sinica (Tien Tzu Hsueh Pao), 2026, 54(6): 2637–2648',
+          en: 'Acta Electronica Sinica, 2026, 54(06): 2637–2648',
         },
         badges: {
-          zh: ['CCF-T1 类期刊', '第一作者'],
+          zh: ['CCF-T1', '第一作者'],
           en: ['CCF-T1', 'First Author'],
         },
         summary: {
-          zh: '面向低空恶意窃听威胁，构建基于渐近克拉美罗界与空间零陷约束的 MIMO-ISAC 安全波束赋形算法。',
-          en: 'Formulates a secure beamforming design minimizing asymptotic Cramér–Rao bounds while suppressing eavesdropping via spatial nulling and ADPM.',
+          zh: '推导目标角度估计渐近克拉美罗界，通过空间零陷抑制低空恶意窃听威胁。',
+          en: 'Derives asymptotic CRB for angle estimation and imposes spatial nulls against eavesdropping threats.',
         },
         contribution: {
-          zh: '本文针对 MIMO-ISAC 系统提出了一种安全波束赋形优化框架，推导了目标角度估计的渐近克拉美罗界。为了应对低空安全场景中存在的恶意窃听威胁，本文构建了以最小化渐近克拉美罗界之和为目标的多约束优化模型，在保障感知精度与通信质量的同时，通过施加空间零陷来抑制窃听威胁。针对该模型的高度非凸性，本文进一步利用变量分裂技术解耦复杂约束，创新性地采用高效 ADPM 算法进行迭代求解。',
-          en: 'Introduces a secure beamforming optimization framework for MIMO-ISAC systems by deriving the asymptotic Cramér–Rao bound for target angle estimation. To counter low-altitude eavesdropping, it minimizes the sum asymptotic CRB with spatial nulling constraints, decoupling non-convex constraints via variable splitting and solving iteratively with ADPM.',
+          zh: '针对低空安全场景中的恶意窃听威胁，构建了最小化渐近 CRB 之和的多约束优化模型；利用变量分裂技术解耦复杂约束，采用高效 ADPM 算法迭代求解。',
+          en: 'Formulates a multi-constraint optimization minimizing the sum of asymptotic CRBs under eavesdropping threats, solved via variable splitting and an efficient ADPM algorithm.',
         },
-        bibtex: `@article{wang2026adpm,
-  author  = {Wang, Zhiwei and Wang, Jingjing and Si, Zhichun and Chen, Jianrui and Wu, Guang and Jiang, Chunxiao},
-  title   = {ADPM-Based Secure Beamforming Design Method for Low-Altitude Integrated Sensing and Communication},
-  journal = {Acta Electronica Sinica},
-  volume  = {54},
-  number  = {6},
-  pages   = {2637--2648},
-  year    = {2026}
-}`,
+        bibtex: `@article{wang2026adpm,\n  author  = {Wang, Zhiwei and Wang, Jingjing and Si, Zhichun and Chen, Jianrui and Wu, Guang and Jiang, Chunxiao},\n  title   = {ADPM-Based Secure Beamforming Design Method for Low-Altitude Integrated Sensing and Communication},\n  journal = {Acta Electronica Sinica (电子学报)},\n  volume  = {54},\n  number  = {6},\n  pages   = {2637--2648},\n  year    = {2026}\n}`,
       },
       {
-        id: 'jcomm2026',
+        id: 'joc2026',
         selected: true,
         role: 'first',
         lang: 'zh',
@@ -1254,34 +1172,26 @@
           en: 'Counter-UAV Technology for Urban Low-Altitude Security: From Detection, Identification to Neutralization',
         },
         authors: {
-          zh: '王景璟, <strong class="text-[var(--accent)] font-semibold">王智伟</strong>, 高畅, 陈健瑞, 杜皓华, 姜春晓',
-          en: 'J. Wang, <strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, C. Gao, J. Chen, H. Du, and C. Jiang',
+          zh: '王景璟, <strong class="text-[var(--accent)] font-medium">王智伟</strong>, 高畅, 陈健瑞, 杜皓华, 姜春晓',
+          en: 'J. Wang, <strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, C. Gao, J. Chen, H. Du, C. Jiang',
         },
         venue: {
           zh: '通信学报, 2026, 47(09): 269–285',
-          en: 'Journal on Communications (Tongxin Xuebao), 2026, 47(9): 269–285',
+          en: 'Journal on Communications, 2026, 47(09): 269–285',
         },
         badges: {
-          zh: ['CCF-T1 类期刊', '期刊优文推荐', '学生一作'],
-          en: ['CCF-T1', 'Featured Paper', 'Student 1st Author'],
+          zh: ['CCF-T1', '期刊优文推荐', '学生第一作者'],
+          en: ['CCF-T1', 'Recommended Paper', 'Student First Author'],
         },
         summary: {
-          zh: '系统综述城市低空安全防护中的反无人机全流程技术体系，展望 5G/6G 通感网络与 AI 原生演进趋势。',
-          en: 'Systematic survey of urban counter-UAV systems covering multi-source detection, identification, and neutralization, plus 5G/6G ISAC and AI-native trends.',
+          zh: '系统综述城市低空安全防护反无人机技术，提炼五阶段工作流程并展望 5G/6G 通感网络演进趋势。',
+          en: 'Comprehensive survey on counter-UAV technologies for urban low-altitude security, outlining a five-stage pipeline.',
         },
         contribution: {
-          zh: '本文针对城市低空安全防护需求对反无人机技术进行了系统性综述，剖析了“感知难、识别难、反制难”三大挑战及“人-机”双维威胁分级特性，提炼了五阶段反无人机系统工作流程。围绕感知、识别与反制三大核心阶段，本文全面梳理了多源探测、身份与行为识别及软硬杀伤中和等主流技术体系，总结了各阶段核心评估指标与实验环境设定，并深入对比了学术界与工业界的发展差异。在此基础上，本文进一步展望了融合 5G/6G 通感网络、AI 原生架构与多节点协同的“感知网络化、识别智能化、反制协同化”未来演进趋势。',
-          en: 'Presents a comprehensive survey of counter-UAV technologies for urban low-altitude security, analyzing detection, identification, and neutralization challenges alongside human–UAV threat classification. Summarizes a five-stage workflow, core metrics, academic-vs-industry gaps, and future evolution toward 5G/6G ISAC networks and AI-native collaborative defense.',
+          zh: '剖析“感知难、识别难、反制难”三大挑战与“人-机”双维威胁分级特性；全面梳理多源探测、身份行为识别及软硬杀伤中和技术，展望融合 5G/6G 通感网络与 AI 原生架构的未来趋势。',
+          en: 'Analyzes key challenges and dual human-UAV threat taxonomies across detection, identification, and neutralization, highlighting future 5G/6G ISAC and AI-native trends.',
         },
-        bibtex: `@article{wang2026counteruav,
-  author  = {Wang, Jingjing and Wang, Zhiwei and Gao, Chang and Chen, Jianrui and Du, Haohua and Jiang, Chunxiao},
-  title   = {Counter-UAV Technology for Urban Low-Altitude Security: From Detection, Identification to Neutralization},
-  journal = {Journal on Communications},
-  volume  = {47},
-  number  = {9},
-  pages   = {269--285},
-  year    = {2026}
-}`,
+        bibtex: `@article{wang2026cuav,\n  author  = {Wang, Jingjing and Wang, Zhiwei and Gao, Chang and Chen, Jianrui and Du, Haohua and Jiang, Chunxiao},\n  title   = {Counter-UAV Technology for Urban Low-Altitude Security: From Detection, Identification to Neutralization},\n  journal = {Journal on Communications (通信学报)},\n  volume  = {47},\n  number  = {9},\n  pages   = {269--285},\n  year    = {2026}\n}`,
       },
       {
         id: 'scis2026',
@@ -1294,31 +1204,23 @@
           en: 'From general-purpose LLM to specialized beamforming for low-altitude ISAC networks: a LoRA-based multi-expert framework',
         },
         authors: {
-          zh: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, J. Chen, and C. Jiang',
-          en: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, J. Chen, and C. Jiang',
+          zh: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, J. Chen, C. Jiang',
+          en: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, J. Chen, C. Jiang',
         },
         venue: {
           zh: 'Science China Information Sciences, 69(10), 200309, 2026',
           en: 'Science China Information Sciences, 69(10), 200309, 2026',
         },
         badges: {
-          zh: ['SCI 期刊', '合作论文'],
-          en: ['Journal', 'Co-Authored'],
+          zh: ['合作论文'],
+          en: ['Co-Author'],
         },
         summary: {
-          zh: '探索基于 LoRA 的多专家框架，将通用大语言模型适配至低空通感一体化网络的专用波束成形任务。',
-          en: 'Adapts general-purpose large language models to specialized beamforming in low-altitude ISAC networks via a LoRA-based multi-expert framework.',
+          zh: '提出基于 LoRA 多专家架构的大语言模型低空 ISAC 波束赋形方法。',
+          en: 'A LoRA-based multi-expert LLM framework tailored for specialized beamforming in low-altitude ISAC networks.',
         },
         contribution: { zh: '', en: '' },
-        bibtex: `@article{ren2026lora,
-  author  = {Ren, Peng and Wang, Jingjing and Wang, Zhiwei and Chen, Jianrui and Jiang, Chunxiao},
-  title   = {From general-purpose LLM to specialized beamforming for low-altitude ISAC networks: a LoRA-based multi-expert framework},
-  journal = {Science China Information Sciences},
-  volume  = {69},
-  number  = {10},
-  pages   = {200309},
-  year    = {2026}
-}`,
+        bibtex: `@article{ren2026llm,\n  author  = {Ren, P. and Wang, Jingjing and Wang, Zhiwei and Chen, Jianrui and Jiang, Chunxiao},\n  title   = {From general-purpose LLM to specialized beamforming for low-altitude ISAC networks: a LoRA-based multi-expert framework},\n  journal = {Science China Information Sciences},\n  volume  = {69},\n  number  = {10},\n  pages   = {200309},\n  year    = {2026}\n}`,
       },
       {
         id: 'vtc2025',
@@ -1331,8 +1233,8 @@
           en: 'M-JSCC: an asymmetric semantic communication architecture for 6G intelligent networks',
         },
         authors: {
-          zh: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, X. Hou, X. Zhang, and C. Jiang',
-          en: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-semibold">Z. Wang</strong>, X. Hou, X. Zhang, and C. Jiang',
+          zh: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, X. Hou, X. Zhang, C. Jiang',
+          en: 'P. Ren, J. Wang, <strong class="text-[var(--accent)] font-medium">Z. Wang</strong>, X. Hou, X. Zhang, C. Jiang',
         },
         venue: {
           zh: '2025 IEEE 101st Vehicular Technology Conference (VTC2025-Spring), pp. 1–6, 2025',
@@ -1340,143 +1242,52 @@
         },
         badges: {
           zh: ['IEEE 会议', '合作论文'],
-          en: ['IEEE Conference', 'Co-Authored'],
+          en: ['IEEE Conference', 'Co-Author'],
         },
         summary: {
-          zh: '提出面向 6G 智能网络的非对称语义通信架构 M-JSCC。',
-          en: 'Proposes M-JSCC, an asymmetric joint source-channel semantic communication architecture for 6G intelligent networks.',
+          zh: '面向 6G 智能网络的非对称联合信源信道编码语义通信架构。',
+          en: 'An asymmetric joint source-channel coding semantic communication architecture for 6G intelligent networks.',
         },
         contribution: { zh: '', en: '' },
-        bibtex: `@inproceedings{ren2025mjscc,
-  author    = {Ren, Peng and Wang, Jingjing and Wang, Zhiwei and Hou, X. and Zhang, X. and Jiang, Chunxiao},
-  title     = {M-JSCC: an asymmetric semantic communication architecture for 6G intelligent networks},
-  booktitle = {2025 IEEE 101st Vehicular Technology Conference (VTC2025-Spring)},
-  pages     = {1--6},
-  year      = {2025}
-}`,
+        bibtex: `@inproceedings{ren2025mjscc,\n  author    = {Ren, P. and Wang, Jingjing and Wang, Zhiwei and Hou, X. and Zhang, X. and Jiang, Chunxiao},\n  title     = {M-JSCC: an asymmetric semantic communication architecture for 6G intelligent networks},\n  booktitle = {2025 IEEE 101st Vehicular Technology Conference (VTC2025-Spring)},\n  pages     = {1--6},\n  year      = {2025}\n}`,
       },
     ];
 
-    // ===========================
-    // Honors & Awards (All 20 Items)
-    // ===========================
+    // All 20 exact awards (with highlight classes on the top 5 signature honors)
     const AWARDS = [
-      { year: '2026', level: 'provincial', zh: '首都前沿学术成果', en: 'Capital Frontier Academic Achievement', orgZh: '北京市科学技术协会', orgEn: 'Beijing Association for Science and Technology', tagZh: '省部级', tagEn: 'Provincial' },
-      { year: '2026', level: 'national', zh: '国家奖学金', en: 'National Scholarship', orgZh: '教育部', orgEn: 'Ministry of Education of China', tagZh: '国家级', tagEn: 'National' },
-      { year: '2025', level: 'provincial', zh: '北京市优秀毕业生', en: 'Beijing Outstanding Graduate', orgZh: '北京市教育委员会', orgEn: 'Beijing Municipal Education Commission', tagZh: '省部级', tagEn: 'Provincial' },
-      { year: '2026', level: 'university', zh: '燕宝奖学金（全学院唯一）', en: 'Yanbao Scholarship (Sole Recipient in School)', orgZh: '宁夏宝丰集团有限公司', orgEn: 'Ningxia Baofeng Group', tagZh: '校级 · 全学院唯一', tagEn: 'University · Sole' },
-      { year: '2023', level: 'university', zh: '海信奖学金（全学院唯一）', en: 'Hisense Scholarship (Sole Recipient in School)', orgZh: '海信集团控股股份有限公司', orgEn: 'Hisense Group Holdings', tagZh: '校级 · 全学院唯一', tagEn: 'University · Sole' },
-      { year: '2026', level: 'university', zh: '北京航空航天大学硕士研究生学业奖学金（一等）', en: 'Beihang University Graduate Academic Scholarship (First Class)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2025', level: 'university', zh: '北京航空航天大学硕士研究生学业奖学金（一等）', en: 'Beihang University Graduate Academic Scholarship (First Class)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2025', level: 'university', zh: '北京航空航天大学三好学生', en: 'Beihang University Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2024', level: 'university', zh: '北京航空航天大学三好学生', en: 'Beihang University Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2023', level: 'university', zh: '北京航空航天大学三好学生', en: 'Beihang University Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2022', level: 'university', zh: '北京航空航天大学三好学生', en: 'Beihang University Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2024', level: 'university', zh: '北京航空航天大学学科竞赛奖学金（特等）', en: 'Beihang Academic Competition Scholarship (Grand Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2023', level: 'university', zh: '北京航空航天大学学科竞赛奖学金（特等）', en: 'Beihang Academic Competition Scholarship (Grand Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2024', level: 'university', zh: '北京航空航天大学社会工作优秀奖学金（特等）', en: 'Beihang Social Work Excellence Scholarship (Grand Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2023', level: 'university', zh: '北京航空航天大学社会工作优秀奖学金（一等）', en: 'Beihang Social Work Excellence Scholarship (First Class)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2022', level: 'university', zh: '北京航空航天大学社会工作优秀奖学金（二等）', en: 'Beihang Social Work Excellence Scholarship (Second Class)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2023', level: 'university', zh: '北京航空航天大学学习优秀奖学金（二等）', en: 'Beihang Academic Excellence Scholarship (Second Class)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2022', level: 'university', zh: '北京航空航天大学学习优秀奖学金（一等）', en: 'Beihang Academic Excellence Scholarship (First Class)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
-      { year: '2025', level: 'department', zh: '本科生优秀毕业设计', en: 'Outstanding Undergraduate Graduation Thesis', orgZh: '网络空间安全学院', orgEn: 'School of Cyber Science and Technology', tagZh: '院级', tagEn: 'School' },
-      { year: '2025', level: 'university', zh: '本科生优秀团员', en: 'Outstanding Youth League Member', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2026', level: 'provincial', hl: 'ice', zh: '首都前沿学术成果', en: 'Capital Frontier Academic Achievement', orgZh: '北京市科学技术协会', orgEn: 'Beijing Association for Science and Technology', tagZh: '省部级', tagEn: 'Provincial' },
+      { year: '2026', level: 'national', hl: 'gold', zh: '国家奖学金', en: 'National Scholarship', orgZh: '中华人民共和国教育部', orgEn: 'Ministry of Education of China', tagZh: '国家级', tagEn: 'National' },
+      { year: '2025', level: 'provincial', hl: 'ice', zh: '北京市优秀毕业生', en: 'Beijing Outstanding Graduate', orgZh: '北京市教育委员会', orgEn: 'Beijing Municipal Education Commission', tagZh: '省部级', tagEn: 'Provincial' },
+      { year: '2026', level: 'university', hl: 'champ', zh: '燕宝奖学金（全学院唯一）', en: 'Yanbao Fellowship (Sole Recipient in School)', orgZh: '宁夏宝丰集团有限公司', orgEn: 'Baofeng Group', tagZh: '校级 · 全学院唯一', tagEn: 'Sole in School' },
+      { year: '2023', level: 'university', hl: 'champ', zh: '海信奖学金（全学院唯一）', en: 'Hisense Fellowship (Sole Recipient in School)', orgZh: '海信集团控股股份有限公司', orgEn: 'Hisense Group', tagZh: '校级 · 全学院唯一', tagEn: 'Sole in School' },
+      { year: '2026', level: 'university', hl: '', zh: '北京航空航天大学硕士研究生学业奖学金（一等）', en: 'BUAA First-Class Graduate Academic Scholarship', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2025', level: 'university', hl: '', zh: '北京航空航天大学硕士研究生学业奖学金（一等）', en: 'BUAA First-Class Graduate Academic Scholarship', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2025', level: 'university', hl: '', zh: '北京航空航天大学三好学生', en: 'BUAA Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2024', level: 'university', hl: '', zh: '北京航空航天大学三好学生', en: 'BUAA Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2023', level: 'university', hl: '', zh: '北京航空航天大学三好学生', en: 'BUAA Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2022', level: 'university', hl: '', zh: '北京航空航天大学三好学生', en: 'BUAA Merit Student', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2024', level: 'university', hl: '', zh: '北京航空航天大学学科竞赛奖学金（特等）', en: 'BUAA Academic Competition Scholarship (Grand Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2023', level: 'university', hl: '', zh: '北京航空航天大学学科竞赛奖学金（特等）', en: 'BUAA Academic Competition Scholarship (Grand Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2024', level: 'university', hl: '', zh: '北京航空航天大学社会工作优秀奖学金（特等）', en: 'BUAA Social Work Excellence Scholarship (Grand Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2023', level: 'university', hl: '', zh: '北京航空航天大学社会工作优秀奖学金（一等）', en: 'BUAA Social Work Excellence Scholarship (First Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2022', level: 'university', hl: '', zh: '北京航空航天大学社会工作优秀奖学金（二等）', en: 'BUAA Social Work Excellence Scholarship (Second Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2023', level: 'university', hl: '', zh: '北京航空航天大学学习优秀奖学金（二等）', en: 'BUAA Academic Excellence Scholarship (Second Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2022', level: 'university', hl: '', zh: '北京航空航天大学学习优秀奖学金（一等）', en: 'BUAA Academic Excellence Scholarship (First Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
+      { year: '2025', level: 'department', hl: '', zh: '本科生优秀毕业设计', en: 'Excellent Undergraduate Thesis', orgZh: '网络空间安全学院', orgEn: 'School of Cyber Science and Technology', tagZh: '院级', tagEn: 'Department' },
+      { year: '2025', level: 'university', hl: '', zh: '本科生优秀团员', en: 'Outstanding League Member', orgZh: '北京航空航天大学', orgEn: 'Beihang University', tagZh: '校级', tagEn: 'University' },
     ];
 
-    // ===========================
-    // Research Projects & Competitions (All 9 Items)
-    // ===========================
+    // All 9 exact projects & competitions (Card #1 featured)
     const PROJECTS = [
-      {
-        levelZh: '省部级科研项目',
-        levelEn: 'Provincial Grant',
-        roleZh: '主持 · 已结项',
-        roleEn: 'PI · Completed',
-        zh: '2024年度北京市自然科学基金本科生“启研”计划项目',
-        en: '2024 Beijing Natural Science Foundation Undergraduate "Qiyan" Research Program',
-        orgZh: '北京市自然科学基金委员会',
-        orgEn: 'Beijing Natural Science Foundation',
-      },
-      {
-        levelZh: '国家级',
-        levelEn: 'National',
-        roleZh: '一等奖',
-        roleEn: 'First Prize',
-        zh: '第十四届全国大学生数学竞赛一等奖',
-        en: '14th Chinese Mathematics Competitions (CMC) — First Prize',
-        orgZh: '中国数学会',
-        orgEn: 'Chinese Mathematical Society',
-      },
-      {
-        levelZh: '国家级',
-        levelEn: 'National',
-        roleZh: '结题优秀 · 1/3',
-        roleEn: 'Excellent · 1/3',
-        zh: '第十八届大学生创新创业训练计划项目（结题优秀）',
-        en: '18th National Innovation & Entrepreneurship Training Program (Excellent)',
-        orgZh: '教育部高教司',
-        orgEn: 'Department of Higher Education, MOE',
-      },
-      {
-        levelZh: '国家级',
-        levelEn: 'National',
-        roleZh: '一等奖 · 1/4',
-        roleEn: 'First Prize · 1/4',
-        zh: '第十七届全国大学生信息安全竞赛一等奖',
-        en: '17th National University Information Security Contest (CISCN) — First Prize',
-        orgZh: '教育部高等学校网安教指委',
-        orgEn: 'MOE Cyberspace Security Steering Committee',
-      },
-      {
-        levelZh: '省部级',
-        levelEn: 'Provincial',
-        roleZh: '二等奖 · 2/7',
-        roleEn: 'Second Prize · 2/7',
-        zh: '第九届“创客中国”网络安全中小企业创新创业大赛二等奖',
-        en: '9th "Maker China" Cybersecurity SME Innovation & Entrepreneurship Competition — Second Prize',
-        orgZh: '工业和信息化部',
-        orgEn: 'Ministry of Industry and Information Technology (MIIT)',
-      },
-      {
-        levelZh: '省部级',
-        levelEn: 'Provincial',
-        roleZh: '二等奖 · 2/4',
-        roleEn: 'Second Prize · 2/4',
-        zh: '“中国网谷·华为杯”第三届中国研究生网络安全创新大赛二等奖',
-        en: '3rd China Graduate Cybersecurity Innovation Contest ("Huawei Cup") — Second Prize',
-        orgZh: '中国学位与研究生教育学会',
-        orgEn: 'Association of Chinese Graduate Education',
-      },
-      {
-        levelZh: '校级',
-        levelEn: 'University',
-        roleZh: '三等奖 · 4/5',
-        roleEn: 'Third Prize · 4/5',
-        zh: '第三十五届“冯如杯”竞赛主赛道三等奖',
-        en: '35th "Fengru Cup" Main Track Competition — Third Prize',
-        orgZh: '北京航空航天大学',
-        orgEn: 'Beihang University',
-      },
-      {
-        levelZh: '国家级',
-        levelEn: 'National',
-        roleZh: '三等奖 · 2/3',
-        roleEn: 'Third Prize · 2/3',
-        zh: '第八届全国密码技术竞赛三等奖',
-        en: '8th National Cryptography Technology Contest — Third Prize',
-        orgZh: '中国密码学会',
-        orgEn: 'Chinese Association for Cryptologic Research',
-      },
-      {
-        levelZh: '校级',
-        levelEn: 'University',
-        roleZh: '参与 · 3/3',
-        roleEn: 'Member · 3/3',
-        zh: '第十七届大学生创新创业训练计划项目',
-        en: '17th University Innovation & Entrepreneurship Training Program',
-        orgZh: '教育部高教司',
-        orgEn: 'Department of Higher Education, MOE',
-      },
+      { featured: true, levelZh: '★ 主持 · 省部级科研项目', levelEn: '★ PI · Provincial Grant', roleZh: '主持 · 已结项', roleEn: 'PI · Completed', zh: '2024年度北京市自然科学基金本科生“启研”计划项目', en: '2024 Beijing Natural Science Foundation Undergraduate “Qiyan” Research Project', orgZh: '北京市自然科学基金委员会', orgEn: 'Beijing Natural Science Foundation' },
+      { featured: false, levelZh: '国家级', levelEn: 'National', roleZh: '一等奖', roleEn: '1st Prize', zh: '第十四届全国大学生数学竞赛一等奖', en: '14th National College Student Mathematics Competition (1st Prize)', orgZh: '中国数学会', orgEn: 'Chinese Mathematical Society' },
+      { featured: false, levelZh: '国家级', levelEn: 'National', roleZh: '结题优秀 · 1/3', roleEn: 'Excellent · 1/3', zh: '第十八届大学生创新创业训练计划项目（结题优秀）', en: '18th National Innovation & Entrepreneurship Training Program (Excellent)', orgZh: '教育部高教司', orgEn: 'Ministry of Education' },
+      { featured: false, levelZh: '国家级', levelEn: 'National', roleZh: '一等奖 · 1/4', roleEn: '1st Prize · 1/4', zh: '第十七届全国大学生信息安全竞赛一等奖', en: '17th National Information Security Contest (1st Prize)', orgZh: '教育部高等学校网安教指委', orgEn: 'MOE Steering Committee' },
+      { featured: false, levelZh: '省部级', levelEn: 'Provincial', roleZh: '二等奖 · 2/7', roleEn: '2nd Prize · 2/7', zh: '第九届“创客中国”网络安全中小企业创新创业大赛二等奖', en: '9th Maker in China Cybersecurity Innovation Contest (2nd Prize)', orgZh: '工业和信息化部', orgEn: 'MIIT' },
+      { featured: false, levelZh: '省部级', levelEn: 'Provincial', roleZh: '二等奖 · 2/4', roleEn: '2nd Prize · 2/4', zh: '“中国网谷·华为杯”第三届中国研究生网络安全创新大赛二等奖', en: '3rd China Graduate Cybersecurity Innovation Contest (2nd Prize)', orgZh: '中国学位与研究生教育学会', orgEn: 'CSADGE' },
+      { featured: false, levelZh: '校级', levelEn: 'University', roleZh: '三等奖 · 4/5', roleEn: '3rd Prize · 4/5', zh: '第三十五届“冯如杯”竞赛主赛道三等奖', en: '35th Fengru Cup Main Track (3rd Prize)', orgZh: '北京航空航天大学', orgEn: 'Beihang University' },
+      { featured: false, levelZh: '国家级', levelEn: 'National', roleZh: '三等奖 · 2/3', roleEn: '3rd Prize · 2/3', zh: '第八届全国密码技术竞赛三等奖', en: '8th National Cryptography Technology Competition (3rd Prize)', orgZh: '中国密码学会', orgEn: 'CACR' },
+      { featured: false, levelZh: '校级', levelEn: 'University', roleZh: '参与 · 3/3', roleEn: 'Member · 3/3', zh: '第十七届大学生创新创业训练计划项目', en: '17th Undergraduate Innovation & Entrepreneurship Program', orgZh: '教育部高教司', orgEn: 'Ministry of Education' },
     ];
 
     // ===========================
@@ -1502,19 +1313,6 @@
       }, 2400);
     }
 
-    // ===========================
-    // Theme (Split / Light / Dark)
-    // ===========================
-    function applyTheme(mode) {
-      const valid = ['split', 'light', 'dark'].includes(mode) ? mode : 'split';
-      document.documentElement.setAttribute('data-theme', valid);
-      document.documentElement.classList.toggle('dark', valid === 'dark');
-      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.themeBtn === valid);
-      });
-      localStorage.setItem('prism-theme-v2', valid);
-    }
-
     function copyText(text, successMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1527,10 +1325,19 @@
       showToast(successMsg);
     }
 
+    function applyTheme(mode) {
+      const valid = ['split', 'light', 'dark'].includes(mode) ? mode : 'split';
+      document.documentElement.setAttribute('data-theme', valid);
+      document.documentElement.classList.toggle('dark', valid === 'dark');
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === valid);
+      });
+      localStorage.setItem('prism-theme-v3', valid);
+    }
+
     function copyLangUrl(lang) {
       const base = window.location.href.split('#')[0];
-      const target = `${base}#${lang}`;
-      copyText(target, lang === 'zh' ? '已复制中文主页链接 (#zh)' : 'Copied English URL (#en)');
+      copyText(`${base}#${lang}`, lang === 'zh' ? '已复制中文主页链接 (#zh)' : 'Copied English URL (#en)');
       closeLangMenu();
     }
 
@@ -1539,29 +1346,19 @@
       document.getElementById('langMenuBtn').setAttribute('aria-expanded', 'false');
     }
 
-    // ===========================
-    // View Switching
-    // ===========================
     function switchView(view) {
       currentView = view;
       ['about', 'publications', 'awards', 'projects', 'cv'].forEach(v => {
-        const panel = document.getElementById(`view-${v}`);
-        if (v === view) {
-          panel.classList.remove('hidden');
-        } else {
-          panel.classList.add('hidden');
-        }
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
-
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === view);
       });
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // ===========================
-    // Publication Card Builder
+    // Renderers
     // ===========================
     function buildPubCard(p, prefix) {
       const d = UI[currentLang];
@@ -1573,43 +1370,19 @@
 
       return `
         <article class="prism-card rounded-xl p-5">
-          <h4 class="text-[15.5px] font-semibold text-[var(--text-primary)] leading-snug">
-            ${p.title[currentLang]}
-          </h4>
-          <p class="text-[13.5px] text-[var(--text-muted)] mt-1.5">
-            ${p.authors[currentLang]}
-          </p>
+          <h4 class="text-[15.5px] font-semibold text-[var(--text-primary)] leading-snug">${p.title[currentLang]}</h4>
+          <p class="text-[13.5px] text-[var(--text-muted)] mt-1.5">${p.authors[currentLang]}</p>
           <div class="flex flex-wrap items-center gap-2 mt-1.5">
             <span class="text-[13px] text-[var(--text-secondary)] italic">${p.venue[currentLang]}</span>
             ${badges.map(b => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--badge-bg)] text-[var(--badge-text)]">${b}</span>`).join('')}
             ${cited}
           </div>
-          <p class="text-[13.5px] text-[var(--text-muted)] leading-relaxed mt-2.5">
-            ${p.summary[currentLang]}
-          </p>
+          <p class="text-[13.5px] text-[var(--text-muted)] leading-relaxed mt-2.5">${p.summary[currentLang]}</p>
           <div class="flex flex-wrap items-center gap-3 mt-3 pt-2.5 border-t border-[var(--border-hairline)]/70">
-            ${contrib ? `
-              <button
-                type="button"
-                onclick="toggleContrib('${prefix}-${p.id}', this)"
-                class="text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer"
-              >
-                + ${d.expandContrib}
-              </button>
-            ` : ''}
-            <button
-              type="button"
-              onclick="openBibtexModal('${p.id}')"
-              class="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-            >
-              BibTeX
-            </button>
+            ${contrib ? `<button type="button" onclick="toggleContrib('${prefix}-${p.id}', this)" class="text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer">+ ${d.expandContrib}</button>` : ''}
+            <button type="button" onclick="openBibtexModal('${p.id}')" class="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer">BibTeX</button>
           </div>
-          ${contrib ? `
-            <p id="contrib-${prefix}-${p.id}" class="hidden mt-2.5 text-[13px] leading-relaxed text-[var(--text-secondary)] bg-[var(--bg-subtle)] rounded-lg p-3.5">
-              ${contrib}
-            </p>
-          ` : ''}
+          ${contrib ? `<p id="contrib-${prefix}-${p.id}" class="hidden mt-2.5 text-[13px] leading-relaxed text-[var(--text-secondary)] bg-[var(--bg-subtle)] rounded-lg p-3.5">${contrib}</p>` : ''}
         </article>
       `;
     }
@@ -1618,14 +1391,9 @@
       const el = document.getElementById(`contrib-${key}`);
       const isHidden = el.classList.contains('hidden');
       el.classList.toggle('hidden', !isHidden);
-      btn.textContent = isHidden
-        ? `− ${UI[currentLang].collapseContrib}`
-        : `+ ${UI[currentLang].expandContrib}`;
+      btn.textContent = isHidden ? `− ${UI[currentLang].collapseContrib}` : `+ ${UI[currentLang].expandContrib}`;
     }
 
-    // ===========================
-    // Render All Sections
-    // ===========================
     function renderPublications() {
       document.getElementById('selectedPubList').innerHTML = PUBLICATIONS
         .filter(p => p.selected)
@@ -1634,10 +1402,7 @@
 
       const q = currentSearch.trim().toLowerCase();
       const filtered = PUBLICATIONS.filter(p => {
-        const matchFilter =
-          currentPubFilter === 'all' ||
-          currentPubFilter === p.role ||
-          currentPubFilter === p.lang;
+        const matchFilter = currentPubFilter === 'all' || currentPubFilter === p.role || currentPubFilter === p.lang;
         const text = `${p.title.zh} ${p.title.en} ${p.authors.zh} ${p.authors.en} ${p.venue.zh} ${p.venue.en}`.toLowerCase();
         return matchFilter && (!q || text.includes(q));
       });
@@ -1656,26 +1421,33 @@
 
     function renderAwards() {
       const filtered = AWARDS.filter(a => currentAwardFilter === 'all' || a.level === currentAwardFilter);
-      document.getElementById('awardsList').innerHTML = filtered.map(a => {
-        const isHighlight = a.level === 'national' || a.level === 'provincial';
-        const badgeStyle = isHighlight
-          ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-          : 'bg-[var(--badge-bg)] text-[var(--badge-text)]';
+      document.getElementById('awardsList').innerHTML = filtered.map((a, idx) => {
+        let rowClass = 'award-row flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        let badgeClass = 'bg-[var(--badge-bg)] text-[var(--badge-text)]';
+
+        if (a.hl === 'gold') {
+          rowClass += ' award-hl-gold';
+          badgeClass = 'badge-gold';
+        } else if (a.hl === 'ice') {
+          rowClass += ' award-hl-ice';
+          badgeClass = 'badge-ice';
+        } else if (a.hl === 'champ') {
+          rowClass += ' award-hl-champ';
+          badgeClass = 'badge-champ';
+        } else if (idx > 0 && !filtered[idx - 1].hl) {
+          rowClass += ' border-t border-[var(--border-hairline)]';
+        }
 
         return `
-          <li class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <li class="${rowClass}">
             <div class="flex items-start gap-3.5">
               <span class="font-mono text-xs text-[var(--text-muted)] mt-0.5 w-10 shrink-0">${a.year}</span>
               <div>
-                <div class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">
-                  ${currentLang === 'zh' ? a.zh : a.en}
-                </div>
-                <div class="text-xs text-[var(--text-muted)] mt-0.5">
-                  ${currentLang === 'zh' ? a.orgZh : a.orgEn}
-                </div>
+                <div class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">${currentLang === 'zh' ? a.zh : a.en}</div>
+                <div class="text-xs text-[var(--text-muted)] mt-0.5">${currentLang === 'zh' ? a.orgZh : a.orgEn}</div>
               </div>
             </div>
-            <span class="inline-flex w-fit sm:ml-4 items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 ${badgeStyle}">
+            <span class="inline-flex w-fit sm:ml-4 items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 ${badgeClass}">
               ${currentLang === 'zh' ? a.tagZh : a.tagEn}
             </span>
           </li>
@@ -1684,45 +1456,43 @@
     }
 
     function renderProjects() {
-      document.getElementById('projectsList').innerHTML = PROJECTS.map(p => `
-        <div class="prism-card rounded-xl p-5 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--accent-soft)] text-[var(--accent)]">
-                ${currentLang === 'zh' ? p.levelZh : p.levelEn}
-              </span>
-              <span class="font-mono text-[11px] text-[var(--text-muted)]">
-                ${currentLang === 'zh' ? p.roleZh : p.roleEn}
-              </span>
+      document.getElementById('projectsList').innerHTML = PROJECTS.map(p => {
+        const cardClass = p.featured
+          ? 'featured-grant-card rounded-xl p-5 flex flex-col justify-between gap-3 md:col-span-2'
+          : 'prism-card rounded-xl p-5 flex flex-col justify-between gap-3';
+        const badgeClass = p.featured
+          ? 'badge-gold'
+          : 'bg-[var(--accent-soft)] text-[var(--accent)]';
+
+        return `
+          <div class="${cardClass}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium ${badgeClass}">
+                  ${currentLang === 'zh' ? p.levelZh : p.levelEn}
+                </span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">
+                  ${currentLang === 'zh' ? p.roleZh : p.roleEn}
+                </span>
+              </div>
+              <h3 class="${p.featured ? 'text-[15.5px] font-semibold' : 'text-[14px] font-medium'} text-[var(--text-primary)] leading-snug">
+                ${currentLang === 'zh' ? p.zh : p.en}
+              </h3>
             </div>
-            <h3 class="text-[14px] font-medium text-[var(--text-primary)] leading-snug">
-              ${currentLang === 'zh' ? p.zh : p.en}
-            </h3>
+            <p class="text-xs text-[var(--text-muted)]">${currentLang === 'zh' ? p.orgZh : p.orgEn}</p>
           </div>
-          <p class="text-xs text-[var(--text-muted)]">
-            ${currentLang === 'zh' ? p.orgZh : p.orgEn}
-          </p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderFilterBars() {
       const d = UI[currentLang];
-      document.getElementById('pubFilters').innerHTML = d.pubFilters.map(f => `
-        <button
-          type="button"
-          onclick="setPubFilter('${f.key}')"
-          class="filter-btn ${currentPubFilter === f.key ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs cursor-pointer"
-        >${f.label}</button>
-      `).join('');
-
-      document.getElementById('awardFilters').innerHTML = d.awardFilters.map(f => `
-        <button
-          type="button"
-          onclick="setAwardFilter('${f.key}')"
-          class="filter-btn ${currentAwardFilter === f.key ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs cursor-pointer"
-        >${f.label}</button>
-      `).join('');
+      document.getElementById('pubFilters').innerHTML = d.pubFilters.map(f =>
+        `<button type="button" onclick="setPubFilter('${f.key}')" class="filter-btn ${currentPubFilter === f.key ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs cursor-pointer">${f.label}</button>`
+      ).join('');
+      document.getElementById('awardFilters').innerHTML = d.awardFilters.map(f =>
+        `<button type="button" onclick="setAwardFilter('${f.key}')" class="filter-btn ${currentAwardFilter === f.key ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs cursor-pointer">${f.label}</button>`
+      ).join('');
     }
 
     function setPubFilter(key) {
@@ -1737,18 +1507,13 @@
       renderAwards();
     }
 
-    // ===========================
-    // Language Switcher
-    // ===========================
     function applyLanguage(lang, updateHash = true) {
       currentLang = lang;
       const d = UI[lang];
 
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       document.title = d.pageTitle;
-      if (updateHash) {
-        window.location.hash = lang;
-      }
+      if (updateHash) window.location.hash = lang;
 
       document.getElementById('langCurrentLabel').textContent = lang === 'zh' ? '中文' : 'English';
       document.getElementById('checkZh').classList.toggle('hidden', lang !== 'zh');
@@ -1758,8 +1523,15 @@
       document.getElementById('sidebarName').textContent = d.name;
       document.getElementById('sidebarSubtitle').textContent = d.subtitle;
       document.getElementById('sidebarAffiliation').textContent = d.affiliation;
+      document.getElementById('sidebarScholarLink').textContent = d.scholarText;
+      document.getElementById('sidebarScholarLink').href = d.scholarUrl;
+      document.getElementById('footerScholarLink').href = d.scholarUrl;
+      document.getElementById('sidebarLocationText').textContent = d.locationText;
+      document.getElementById('sidebarAdvisorText').textContent = d.advisorText;
       document.getElementById('interestsTitle').textContent = d.interestsTitle;
       document.getElementById('interestsList').innerHTML = d.interests.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('sidebarMotto').innerHTML = d.mottoHtml;
+
       document.getElementById('footerName').textContent = d.name;
       document.getElementById('footerCopyName').textContent = d.name;
       document.getElementById('footerAffiliation').textContent = lang === 'zh'
@@ -1770,26 +1542,28 @@
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.textContent = d.nav[btn.dataset.view];
       });
-
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
         btn.textContent = d.themeLabels[btn.dataset.themeBtn];
       });
 
       document.getElementById('aboutHeading').textContent = d.aboutHeading;
       document.getElementById('aboutBody').innerHTML = d.aboutHtml;
+      document.getElementById('metricsStrip').innerHTML = d.metrics.map(m => `
+        <div class="prism-inset rounded-xl px-4 py-3 text-center">
+          <div class="font-serif text-xl font-semibold text-[var(--accent)]">${m.value}</div>
+          <div class="text-xs text-[var(--text-muted)] mt-0.5">${m.label}</div>
+        </div>
+      `).join('');
+
       document.getElementById('selectedPubHeading').textContent = d.selectedPubHeading;
       document.getElementById('viewAllPubsBtn').textContent = d.viewAll;
-
       document.getElementById('pubsHeading').textContent = d.pubsHeading;
       document.getElementById('pubsSubtitle').textContent = d.pubsSubtitle;
       document.getElementById('pubSearchInput').placeholder = d.searchPlaceholder;
-
       document.getElementById('awardsHeading').textContent = d.awardsHeading;
       document.getElementById('awardsSubtitle').textContent = d.awardsSubtitle;
-
       document.getElementById('projectsHeading').textContent = d.projectsHeading;
       document.getElementById('projectsSubtitle').textContent = d.projectsSubtitle;
-
       document.getElementById('cvHeading').textContent = d.cvHeading;
       document.getElementById('cvSubtitle').textContent = d.cvSubtitle;
       document.getElementById('printBtnLabel').textContent = d.printBtn;
@@ -1807,15 +1581,11 @@
       closeLangMenu();
     }
 
-    // ===========================
-    // BibTeX Modal
-    // ===========================
     function openBibtexModal(pubId) {
       const pub = PUBLICATIONS.find(p => p.id === pubId);
       if (!pub) return;
       activeBibtex = pub.bibtex;
-      document.getElementById('bibtexModalTitle').textContent =
-        currentLang === 'zh' ? 'BibTeX 引用' : 'BibTeX Citation';
+      document.getElementById('bibtexModalTitle').textContent = currentLang === 'zh' ? 'BibTeX 引用' : 'BibTeX Citation';
       document.getElementById('bibtexCode').textContent = activeBibtex;
       const modal = document.getElementById('bibtexModal');
       modal.classList.remove('hidden');
@@ -1836,8 +1606,7 @@
     // Boot
     // ===========================
     document.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('prism-theme-v2') || 'split';
-      applyTheme(savedTheme);
+      applyTheme(localStorage.getItem('prism-theme-v3') || 'split');
       applyLanguage(window.location.hash === '#en' ? 'en' : 'zh', false);
 
       document.getElementById('langMenuBtn').addEventListener('click', e => {
@@ -1849,9 +1618,7 @@
       });
 
       document.addEventListener('click', e => {
-        if (!document.getElementById('langDropdownWrapper').contains(e.target)) {
-          closeLangMenu();
-        }
+        if (!document.getElementById('langDropdownWrapper').contains(e.target)) closeLangMenu();
       });
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
